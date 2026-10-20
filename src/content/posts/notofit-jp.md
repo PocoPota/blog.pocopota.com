@@ -70,8 +70,11 @@ date: 2026-10-14T12:00:00+09:00
 
 ### 和欧間のアキ
 
-和文と欧文の間には、別の文字であることを区別し、文字同士が接しすぎないようにアキを入れます。
-JLreq では四分（全角の4分の1）アキとされていますが、見出しのような短い文や使う書体によっては量を調整します。
+和文と欧文をそのまま並べると、間が詰まって見えます。
+そこで、和文と欧文の間にはアキを入れます。
+
+アキの量は、[JLreq](https://www.w3.org/TR/jlreq/?lang=ja#handling_of_western_text_in_japanese_text_using_proportional_western_fonts) では四分（全角の4分の1）とされています。
+見出しのような短い文や使う書体によっては、量を調整することもあります。
 
 ![和欧間のアキなし・四分アキの比較](/images/posts/notofit-jp/aki.png)
 
@@ -117,7 +120,7 @@ p135-141
 - [日本語の中でアルファベットを組む！ 和欧混植のポイント｜モリサワ　note編集部](https://note.morisawa.co.jp/n/na6e9f79316a8)
 - [Gen Interface JP](https://github.com/yamatoiizuka/gen-interface-jp)
 - [オプティカル？メトリクス？Adobeソフトの文字詰め機能を解説！](https://note.morisawa.co.jp/n/nb96702245df1)
-- [日本語組版処理の要件](https://www.w3.org/TR/jlreq/?lang=ja)
+- [日本語組版処理の要件（JLreq）｜W3C](https://www.w3.org/TR/jlreq/?lang=ja)
 
 [^favorite]: ちなみに私が好きなフォントは 霞白藤 / 筑紫アンティークゴシック / Outfit / はるかぜ です
 [^coupling]: 誰か推しフォントカップリングの話をしましょう。Outfit と Noto Sans JP もなかなか似合ってます
