@@ -97,44 +97,52 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
 ドキュメントのリンクも貼る
 仕様が揺れている点などはissue等で議論されている場所も貼る
 必要に応じてサンプルも入れる
+対応状況は節の最後に1つの表にまとめる（プロパティ／前半の対応項目／Chrome・Safari・Firefox）
 
-### フォントフォールバック
+### フォントを組み合わせる
+- font-family のフォールバック
+- @font-face と unicode-range（欧文の範囲だけ別フォントにする）
 
-### @font-face
+### 欧文の大きさと位置
 和欧間の大きさ、太さ、位置の調整
-- font-size
-- size-adjust
-- transform: translateY
-- font-weight
-- ascent-override: アセンダー
+- @font-face だけで済む方法
+  - size-adjust
+  - font-weight: @font-face の記述子として欧文側だけ変える
+  - ascent-override / descent-override: アセンダー
+    - 変わるのは行の高さの計算に使う値で、同じ行のグリフは共通のベースラインに並んだまま。欧文のベースラインは上げられない（要確認）→ 課題の「ベースラインの調整」につながる
+- 要素を分ける方法（font-size と transform は @font-face の記述子ではないので、欧文を span で囲む必要がある）
+  - font-size
+  - transform: translateY
 
-### letter-spacing, font-kerning
-- letter-spacing: つまりトラッキング
+### 文字詰め
 - font-kerning: フォントデータに含まれるカーニング。基本欧文だけだが、仮名にカーニングが効くものも存在。
-  -  GPOSテーブルののkernフィーチャー
+  - GPOSテーブルののkernフィーチャー
+- font-feature-settings
+  - palt: 日本語（約物を含む）の文字詰め
+    - GPOSテーブルののpaltフィーチャー
+    - kernは文字間の隙間調整、paltは文字幅の調整
+    - 日本語ではkernと併用（プロポーショナルにして、詰める）
+  - apkn
+    - paltをした上でkernする
+  - halt: 約物を半角幅にする
+    - paltとは同時に使わない
+  - chws: 連続する約物間のアキ
+- text-spacing-trim: 行頭・行末のアキ、連続する約もののアキ
+- letter-spacing: つまりトラッキング
 
-### font-feature-setting
-- palt: 日本語（約物を含む）の文字詰め
-  - GPOSテーブルののpaltフィーチャー
-  - kernは文字間の隙間調整、paltは文字幅の調整
-  - 日本語ではkernと併用（プロポーショナルにして、詰める）
-- apkn
-  - paltをした上でkernする
-- halt: 約物を半角幅にする
-  - paltとは同時に使わない
-- chws: 連続する約物間のアキ
-
-### text-spacing-trim
-行頭・行末のアキ、連続する約もののアキ
-
-### text-autospace
-和欧間のアキ
-chromiumだけ
+### 和欧間のアキ
+- text-autospace
+  - chromiumだけ
 
 ## CSS だけで文字組みしようとした時の課題
-- ベースラインの調整
-- 約物のアキ
-- 個別のグリフの調整ができない（：；）
+（上と同じ順序で、各項目の「できないこと」を書く）
+- 大きさと位置
+  - ベースラインの調整
+- 文字詰め
+  - 約物のアキ
+  - 個別のグリフの調整ができない（：；）
+- その他
+  - 括弧や句読点、拗促音を小さくする
 
 ## フォントを作るぞ！
 
