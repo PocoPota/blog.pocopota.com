@@ -93,12 +93,48 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
 見出しなどの目立つ部分では、括弧や句読点、拗促音を小さくするといった細かな調整をすることもあります。
 
 ## 混植を Web で実現する
+ブラウザごとの対応や既定も書く
+ドキュメントのリンクも貼る
+仕様が揺れている点などはissue等で議論されている場所も貼る
+必要に応じてサンプルも入れる
 
 ### フォントフォールバック
 
-p135-141
+### @font-face
+和欧間の大きさ、太さ、位置の調整
+- font-size
+- size-adjust
+- transform: translateY
+- font-weight
+- ascent-override: アセンダー
+
+### letter-spacing, font-kerning
+- letter-spacing: つまりトラッキング
+- font-kerning: フォントデータに含まれるカーニング。基本欧文だけだが、仮名にカーニングが効くものも存在。
+  -  GPOSテーブルののkernフィーチャー
+
+### font-feature-setting
+- palt: 日本語（約物を含む）の文字詰め
+  - GPOSテーブルののpaltフィーチャー
+  - kernは文字間の隙間調整、paltは文字幅の調整
+  - 日本語ではkernと併用（プロポーショナルにして、詰める）
+- apkn
+  - paltをした上でkernする
+- halt: 約物を半角幅にする
+  - paltとは同時に使わない
+- chws: 連続する約物間のアキ
+
+### text-spacing-trim
+行頭・行末のアキ、連続する約もののアキ
+
+### text-autospace
+和欧間のアキ
+chromiumだけ
 
 ## CSS だけで文字組みしようとした時の課題
+- ベースラインの調整
+- 約物のアキ
+- 個別のグリフの調整ができない（：；）
 
 ## フォントを作るぞ！
 
