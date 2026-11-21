@@ -92,18 +92,64 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
 
 見出しなどの目立つ部分では、括弧や句読点、拗促音を小さくするといった細かな調整をすることもあります。
 
-## 混植を Web で実現する
+## Web で混植を実現する
+
+<!--
 ブラウザごとの対応や既定も書く
 ドキュメントのリンクも貼る
 仕様が揺れている点などはissue等で議論されている場所も貼る
 必要に応じてサンプルも入れる
 対応状況は節の最後に1つの表にまとめる（プロパティ／前半の対応項目／Chrome・Safari・Firefox）
+-->
+
+ここからは、前半で紹介した調整を CSS でどこまで実現できるかを、同じ順に見ていきます。
 
 ### フォントを組み合わせる
+
+<!--
 - font-family のフォールバック
 - @font-face と unicode-range（欧文の範囲だけ別フォントにする）
+-->
+
+CSS で混植をするいちばん簡単な方法は、`font-family` に欧文フォント、和文フォントの順で並べることです。
+
+```css
+body {
+  font-family: "Outfit", "Noto Sans JP", sans-serif;
+}
+```
+
+ブラウザは文字ごとに、そのグリフを持つフォントをリストの先頭から探します。
+Outfit には日本語のグリフがないので、日本語は次の Noto Sans JP にフォールバックして表示されます。
+
+ただし、この方法では欧文フォントにある文字はすべて欧文フォントで表示されます。
+欧文フォントが持っている引用符や記号も、和文の中で欧文フォントのグリフになります。
+
+どの文字をどちらのフォントで表示するかを決めたいときは、[`@font-face`](https://developer.mozilla.org/ja/docs/Web/CSS/@font-face) で1つのフォントファミリーを定義し、欧文フォントの範囲を [`unicode-range`](https://developer.mozilla.org/ja/docs/Web/CSS/@font-face/unicode-range) で指定します。
+
+```css
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/NotoSansJP.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit.woff2") format("woff2");
+  unicode-range: U+0021-007E; /* 基本ラテン文字（ASCII の印字可能文字） */
+}
+
+body {
+  font-family: "Mix", sans-serif;
+}
+```
+
+同じファミリーの中で範囲が重なる場合は、あとに定義した `@font-face` が優先されます。
+この例では、ASCII の範囲は Outfit で、それ以外は Noto Sans JP で表示されます。
 
 ### 欧文の大きさと位置
+
+<!--
 和欧間の大きさ、太さ、位置の調整
 - @font-face だけで済む方法
   - size-adjust
@@ -113,8 +159,116 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
 - 要素を分ける方法（font-size と transform は @font-face の記述子ではないので、欧文を span で囲む必要がある）
   - font-size
   - transform: translateY
+-->
+
+`@font-face` には、フォントの見え方を調整する記述子があります。
+欧文フォントの `@font-face` に書けば、欧文だけを調整できます。
+
+#### 大きさ
+
+[`size-adjust`](https://developer.mozilla.org/ja/docs/Web/CSS/@font-face/size-adjust) は、グリフの大きさを倍率で変えます。
+
+```css
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit.woff2") format("woff2");
+  unicode-range: U+0020-007E;
+  size-adjust: 110%;
+}
+```
+
+要素の `font-size` を変えずに欧文だけを大きくできるので、前半で紹介した「欧文を少し大きくする」調整にそのまま使えます。
+
+#### 太さ
+
+大きくした欧文は線も太く見えるので、欧文のウェイトは和文とは別に選びます。
+
+`@font-face` の `font-weight` は、そのフォントをどのウェイトとして扱うかを宣言する記述子です。
+ウェイトごとにファイルが分かれたフォントなら、宣言するウェイトに別のウェイトのファイルを割り当てます。
+
+```css
+/* 本文（400）の欧文には Outfit の Light を使う */
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit-Light.woff2") format("woff2");
+  font-weight: 400;
+  unicode-range: U+0020-007E;
+}
+
+/* 太字（700）の欧文には Outfit の SemiBold を使う */
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit-SemiBold.woff2") format("woff2");
+  font-weight: 700;
+  unicode-range: U+0020-007E;
+}
+```
+
+和文フォントの `@font-face` にも、同じウェイトを宣言しておきます。
+ブラウザはまずウェイトで `@font-face` を絞り込むので、ウェイトが合わない和文フォントは組み合わせに入らず、和文が別のフォントで表示されてしまいます。
+
+バリアブルフォントは1つのファイルにすべてのウェイトが入っていて、要素の `font-weight` の値がそのままウェイト軸（`wght`）の値になります。
+そのため、ファイルを割り当て直す方法は使えません。
+
+代わりに、`@font-face` の [`font-variation-settings`](https://developer.mozilla.org/ja/docs/Web/CSS/@font-face/font-variation-settings) 記述子で `wght` の値を指定します。
+この記述子は `font-weight` より優先されるので、宣言したウェイトとは違う太さで表示できます。
+
+```css
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 400;
+  font-variation-settings: "wght" 350;
+  unicode-range: U+0020-007E;
+}
+
+@font-face {
+  font-family: "Mix";
+  src: url("/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 700;
+  font-variation-settings: "wght" 650;
+  unicode-range: U+0020-007E;
+}
+```
+
+記述子で `wght` の値を固定するので、使うウェイトごとに `@font-face` を書きます。
+この記述子に対応しているのは Chrome 140 以降と Firefox 62 以降で、2026年10月時点で Safari は対応していません。
+Safari では、欧文が `font-weight` どおりの太さ（この例では 400 と 700）で表示されます。
+
+#### 上下の位置
+
+`@font-face` では欧文の上下の位置を変えられないので、欧文を要素で囲み、その要素を動かします。
+
+```html
+<p>雙峰祭の<span class="latin">Web</span>サイト</p>
+```
+
+動かし方は、実装に合わせて次の2つから選べます。
+
+```css
+/* transform で動かす */
+.latin {
+  display: inline-block;
+  transform: translateY(-0.05em);
+}
+
+/* 相対配置で動かす */
+.latin {
+  position: relative;
+  top: -0.05em;
+}
+```
+
+`transform` はインライン要素には効かないので、`display: inline-block` と組み合わせます。
+`inline-block` にした要素の中では改行されないので、長い欧文を囲むと行の折り返しが不自然になります。
+相対配置なら、インライン要素のまま動かせます。
+
+どちらの方法でも、欧文が出てくるたびにマークアップを分ける必要があります。
+同じ要素に `font-size` を指定すれば、`size-adjust` の代わりに大きさも調整できます。
 
 ### 文字詰め
+
+<!--
 - font-kerning: フォントデータに含まれるカーニング。基本欧文だけだが、仮名にカーニングが効くものも存在。
   - GPOSテーブルののkernフィーチャー
 - font-feature-settings
@@ -129,15 +283,92 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
   - chws: 連続する約物間のアキ
 - text-spacing-trim: 行頭・行末のアキ、連続する約もののアキ
 - letter-spacing: つまりトラッキング
+-->
+
+#### ペアカーニング
+
+[`font-kerning`](https://developer.mozilla.org/ja/docs/Web/CSS/font-kerning) は、フォントに入っているペアカーニングを使うかを指定します。
+ペアカーニングの情報は OpenType の GPOS テーブルにある [`kern`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ko#tag-kern) フィーチャーに入っています。
+主に欧文で使いますが、かなにペアカーニングが入っている和文フォントもあります。
+
+初期値の `auto` では、カーニングを使うかどうかをブラウザが決めます。
+必ず使いたいときは `normal` を指定します。
+
+```css
+body {
+  font-kerning: normal;
+}
+```
+
+#### 和文の詰め
+
+和文の詰めには [`font-feature-settings`](https://developer.mozilla.org/ja/docs/Web/CSS/font-feature-settings) で OpenType フィーチャーを指定します。
+
+```css
+body {
+  font-feature-settings: "palt";
+}
+```
+
+和文の詰めに使う主なフィーチャーは次のとおりです。
+
+- [`palt`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#tag-palt): 和文（約物を含む）を1文字ずつの幅に詰める。前半で紹介したプロポーショナルメトリクスにあたる
+- [`apkn`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#tag-apkn): `palt` で幅を変えた文字同士に、ペアカーニングをかける
+- [`halt`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_fj#tag-halt): 約物を半角幅にする。`palt` とは同時に使わない
+- [`chws`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#tag-chws): 約物が続く所のアキを詰める
+
+`kern` が文字の組み合わせごとに間隔を調整するのに対し、`palt` は1文字ごとの幅そのものを変えます。
+和文では `palt` で幅を詰めてから、`kern` や `apkn` で組み合わせごとに調整します。
+
+どのフィーチャーもフォントに入っていなければ効きません。
+また、`font-feature-settings` は `@font-face` の記述子としても書けるので、和文フォントだけに指定することもできます。
+
+#### 約物のアキ
+
+[`text-spacing-trim`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-spacing-trim) は、約物のアキを詰めるプロパティです。
+初期値の `normal` では、約物が続く所のアキを詰めます。
+行頭の始め括弧を半角にする `trim-start` や、すべての約物を全角で組む `space-all` などの値もあります。
+
+2026年10月時点で対応しているのは Chrome 123 以降などの Chromium 系のブラウザだけで、Firefox と Safari は対応していません。
+また、フォントに `halt` か `chws` が入っていないと効きません。
+
+#### トラッキング
+
+[`letter-spacing`](https://developer.mozilla.org/ja/docs/Web/CSS/letter-spacing) は、すべての文字の間隔を一律に広げたり詰めたりします。
+前半で紹介したトラッキングにあたります。
+`@font-face` には書けないので、和文と欧文で別の値にしたいときは要素を分けます。
 
 ### 和欧間のアキ
+
+<!--
 - text-autospace
   - chromiumだけ
+-->
+
+[`text-autospace`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-autospace) は、和文と欧文・数字の間にアキを入れるプロパティです。
+Chrome 140、Firefox 145、Safari 18.4 で対応した新しいプロパティです。
+
+```css
+body {
+  text-autospace: normal;
+}
+```
+
+仕様では初期値が `normal` で、何も指定しなくてもアキが入ることになっています。
+しかし Chrome・Firefox・Safari はどれも `no-autospace` を初期値として実装しているので、アキを入れるには明示的に指定します。
+初期値をどうするかは [w3c/csswg-drafts#12386](https://github.com/w3c/csswg-drafts/issues/12386) で議論されています。
+
+入るアキの量は[仕様](https://drafts.csswg.org/css-text-4/#text-autospace-property)で全角の8分の1（`0.125ic`）と決まっていて、変えられません。
+JLreq の四分（全角の4分の1）より狭い値です。
 
 ## CSS だけで文字組みしようとした時の課題
 （上と同じ順序で、各項目の「できないこと」を書く）
 - 大きさと位置
   - ベースラインの調整
+    - @font-face の ascent-override / descent-override はフォントのアセンダー・ディセンダーの値を上書きする記述子
+    - 本来の用途は、Web フォントの読み込み前後でレイアウトがずれないように代替フォントの値をそろえること
+    - 変わるのは行の高さの計算に使う値で、グリフを描く位置ではない。同じ行のグリフはどのフォントでも共通のベースラインに並ぶので、欧文のベースラインだけを上げることはできない
+    - 対応: Chrome 87 / Firefox 89 / Safari 未対応
 - 文字詰め
   - 約物のアキ
   - 個別のグリフの調整ができない（：；）
@@ -160,7 +391,6 @@ Adobe 製品では、「合成フォント」という機能で混植を設定�
 - [Gen Interface JP](https://github.com/yamatoiizuka/gen-interface-jp)
 - [オプティカル？メトリクス？Adobeソフトの文字詰め機能を解説！](https://note.morisawa.co.jp/n/nb96702245df1)
 - [日本語組版処理の要件（JLreq）｜W3C](https://www.w3.org/TR/jlreq/?lang=ja)
-- [和欧混植の基本！ 合成フォントを使いこなす｜『人文×社会』](https://note.com/jinbunxshakai/n/n560ed87f15f8)
 - [レタースペーシング タイポグラフィにおける文字間調整の考え方](https://letter-spacing.mimiguri.co.jp/)
 - [「約物」のアキと調整｜モリサワ note編集部](https://note.morisawa.co.jp/n/nff5591a07714)
 
