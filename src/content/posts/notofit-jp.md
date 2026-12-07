@@ -3,26 +3,148 @@ title: "Outfit と Noto Sans JP の混植フォントを作った話"
 date: 2026-11-23T12:00:00+09:00
 ---
 
-直近で実装を担当した筑波大学学園祭「雙峰祭」の公式 Web サイトでは、Outfit と Noto Sans JP[^favorite]を用いました〜
+<!-- 直近で実装を担当した筑波大学学園祭「雙峰祭」の公式 Web サイトでは、Outfit と Noto Sans JP[^favorite]を用いました〜
 
 今回のプロジェクトでは和欧混植を行い、和文フォントとして Noto Sans JP を、欧文フォントとして Outfit を用いることにしました。[^coupling]
 
 ![Noto Sans JP と Outfit のサンプル](/images/posts/notofit-jp/fonts.png)
 
-和欧混植の基本と、CSS での調整方法は、シリーズ「[Webにおけるフォント](/series/web-font/)」の記事にまとめています。
+和欧混植の基本と、CSS での調整方法は、シリーズ「[Webにおけるフォント](/series/web-font/)」の記事にまとめています。 -->
 
-## CSS だけで文字組みしようとした時の課題
+この記事は [jsys･kosen アドカレ 2026](https://adventar.org/calendars/13396) の8日目の記事です。  
+前日は[隣人](https://x.com/ActorCrow)の[広報物ユニバーサルデザインについて考えてみたよ](https://note.com/actorcrow/n/n140995d5c75a)でした。  
+私も最近 Web a11y などに興味があります。  
+実際の広報物をベースにユニバーサルデザインについて書かれていて、大変参考になりました。
 
-（シリーズの記事と同じ順序で、各項目の「できないこと」を書く）
+また jsys・kosen が活発すぎるが故、[アドカレ2](https://adventar.org/calendars/13400)、[アドカレ3](https://adventar.org/calendars/13729) も立っています。  
+個性あふれるメンバーが各々書いていて面白いと思うので、是非読んでください！
 
-- 大きさと位置
-  - ベースラインの調整
-    - @font-face では欧文だけ上げられず、要素で囲む必要がある（/web-wao-konshoku-size/ の「上下の位置」）
-- 文字詰め
-  - 約物のアキ
-  - 個別のグリフの調整ができない（：；）
-- その他
-  - 括弧や句読点、拗促音を小さくする
+<iframe src="https://adventar.org/calendars/13396/embed" width="100%" height="400" frameborder="0" loading="lazy"></iframe>
+
+---
+
+ところで今年度、私は筑波大学学園祭「雙峰祭」の公式 Web サイトの制作を担当していました。  
+特に実装がメインです。
+
+雙峰祭公式 Web サイトの全体に関する制作裏話的な記事は、また後日書く予定です（お楽しみに^^）。  
+今回は、そこで使われていたフォントに焦点を当てて見ていきたいと思います。[^favorite]
+
+## 雙峰祭公式 Web サイトの和欧混植
+
+今年はデザイン担当も含め、フォントや組版に気持ちがありました。  
+なので、そこにも気を使っていこうと思っていました。
+
+その手始めがフォント選びです。  
+雙峰祭のテーマ「Wow!」にマッチするフォントを選びました。  
+和文フォントは Noto Sans JP、欧文フォントは Outfit です。
+
+和文と欧文で別のフォントを使うことを、和欧混植といいます。  
+この基本知識については別記事で扱っているので、適宜ご参照ください。  
+https://blog.pocopota.com/series/web-font/
+
+![Noto Sans JP と Outfit のサンプル](/images/posts/notofit-jp/fonts.png)
+
+個人的にも Outfit はかなり好きです。  
+この二つの組み合わせも、なかなか良いと思っています。
+
+ただ、特に調整せずに混植すると、いくつか問題が出てきます。  
+混植ではどのような点を通常調整するのか、ざっくり説明しておきます。
+
+- **欧文の大きさ**：和文と同じ文字サイズで並べると、欧文は小さく見えます。  
+  和文の字面は欧文の大文字くらいの高さがあるので、小文字の多い欧文は負けて見えるんです
+- **欧文の位置**：欧文の小文字は上側が空いています。そのためベースラインをそのまま合わせると、欧文が下がって見えます
+- **欧文の太さ**：欧文を大きくすると、そのぶん線も太く見えます
+- **約物のアキ**：「」や。のような約物は、全角の枠の半分がアキになっています。「」「」のように続くと、アキが重なって間が空きすぎます
+- **和欧間のアキ**：和文と欧文がくっついていると窮屈に見えるので、間に少しアキを入れます
+
+フォントに気持ちを入れると決めた以上、どれも無視できる問題ではありません。
+
+そこで作ったのが、Noto Sans JP と Outfit を1つにまとめた和欧混植フォント「Notofit JP」です。
+
+<figure><img src="/images/posts/notofit-jp/hero.png" alt="調整なしの混植と Notofit JP の比較" width="2520" height="600" loading="lazy" /><figcaption>上が Outfit と Noto Sans JP を並べただけ、下が Notofit JP</figcaption></figure>
+
+Notofit JP に関するページ等↓
+
+- 紹介ページ：https://pocopota.github.io/notofit-jp/
+- GitHub：https://github.com/PocoPota/notofit-jp
+
+## CSS での調整と限界
+
+フォント自体を作ると決める前は、当然 CSS での調整を試みていました。  
+（CSS での調整方法は、「[Webにおけるフォント](/series/web-font/)」の記事に詳しく書いてます）
+
+### CSS でできること
+
+混植の調整のうち、いくつかは CSS だけでもできます。
+
+- **欧文の大きさ**：`@font-face` の `size-adjust` で、欧文フォントだけを拡大できる
+- **欧文の太さ**：`@font-face` の `font-weight` で、欧文だけ別のウェイトのファイルを割り当てられる
+- **和欧間のアキ**：`text-autospace` で、和文と欧文の間にアキを入れられる
+
+ただ、これから説明する約物の詰めや欧文の位置は、CSS だけではどうも調整しきれませんでした。  
+（なお、大きさと太さも、最終的にはフォント側でまとめて調整しています）
+
+### 約物の詰め
+
+約物のアキは、[`text-spacing-trim`](https://developer.mozilla.org/ja/docs/Web/CSS/text-spacing-trim) で詰めていました。  
+`text-spacing-trim` は、全角の約物が持っているアキを詰めるための CSS です。  
+`」「`のように連続する約物間のアキを詰めたり、行頭の始め括弧を半角サイズにしたりできます。
+
+ただ、`text-spacing-trim` に対応しているのは Chromium 系ブラウザだけで、Safari や Firefox には対応していませんでした。  
+ブラウザ実装状況に関わらず、統一的に詰めれないかと考え、`font-feature-settings` で `chws`、`halt`、`palt` を試してみました。
+
+どれも、フォントの中に入っているデータを使って字幅を調整する OpenType の機能（フィーチャー）です。
+
+- [`chws`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#tag-chws)：約物が続いたときだけ、間のアキを詰める（例：`）、`）
+- [`halt`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_fj#tag-halt)：約物を、常に半角の幅にする
+- [`palt`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#tag-palt)：かなや約物など全角で作られた文字を、1文字ずつの字面に合わせた幅に詰める
+
+<figure><img src="/images/posts/notofit-jp/trim.png" alt="Noto Sans JP での約物の詰め方の比較" width="2300" height="1120" loading="lazy" /><figcaption>上から Chrome の既定、詰めない、halt、palt</figcaption></figure>
+
+`chws` は、Noto Sans JP がそもそも持っていないので無反応です。  
+`halt` と `palt` は、行の中にぽつんとある「、」や「。」まで半角にしちゃうので、逆に詰めすぎてしまいます。`palt` に至っては、かなや漢字まで詰めます。  
+まあ、どれも各機能の仕様どおりの結果で、試すまでもなく分かることではあるのですが...
+
+結局 Noto Sans JP の場合、CSS だけだと「全部詰める」か「詰めない」かの両極端になりがちで、ちょうどいいところを作るのは難しそうでした。  
+（`chws` を持っているフォントなら、もう少しやりようはありそうですね）
+
+### 欧文の位置
+
+もう一つ困ったのが、欧文の垂直方向の位置です。  
+Outfit と Noto Sans JP を素のまま並べると、欧文が和文より少し下がって見えます。  
+欧文の位置を少し上げたいのですが、`@font-face` 等では特定のフォントのグリフの高さを調整する方法はありません。
+
+さらに、Outfit の「:」は、和文と並べるとかなり低い位置にあります。  
+これはコロンだけの問題なので、欧文全体を動かしても直らず、CSS でこの1文字だけを動かす方法もありません。
+
+どうしてもやるなら、文中のコロンを1つずつ `span` で囲んで、位置をずらすしかありません。[^typesetting] とはいえ、全部の文を `span` で囲むのは面倒な話です。
+
+<figure><img src="/images/posts/notofit-jp/position.png" alt="欧文の位置の比較" width="2300" height="600" loading="lazy" /><figcaption>上が Outfit と Noto Sans JP を並べただけ、下が Notofit JP</figcaption></figure>
+
+結局これは、あとで書くように、フォント側で対処するようにしました。  
+欧文全体としての位置はフォントサイズの調整で概ねキレイにまとまり、コロンは個別のグリフの位置を動かすことにしています。
+
+## 設計方針
+
+約物の詰め、欧文のベースライン、個別グリフの位置調整はどれもフォントの中身をいじらないと解決できない問題でした。
+
+なかなか大変そうですが、まだデザインも出来上がっておらず、実装は手持ち無沙汰だったので、一つのフォントに合成し、調整をフォントファイル側で持つことに決めました！
+
+作るフォントは「Notofit JP」と名付けました（Noto + Outfit）。 我ながら安直ですね。
+
+主な方針は次の3つです。
+
+**Noto Sans JP の置き換えにする**  
+フォントの指定以外をできるだけ変えずに、リプレイスできるようにします。  
+そのため和文の字面の大きさ・行の高さ・字送りは Noto Sans JP から変えず、Outfit を和文に合わせるように調整します。
+
+**調整はフォントに埋め込む**  
+CSS の指定やブラウザの違いに振り回されないようにします。
+例外として、和欧間のアキは主要3ブラウザでサポート済みの `text-autospace` を使うことにします。
+
+**静的フォントにする**  
+Outfit も Noto Sans JP もバリアブルフォントですが、バリアブルのまま合成するには、ウェイトによるグリフの変化（`gvar`）まで統合する必要があります。  
+さすがに大変そうなので、ウェイトごとの静的フォントにしました。（今後に期待）
 
 ## フォントを作るぞ！
 
@@ -42,3 +164,5 @@ date: 2026-11-23T12:00:00+09:00
 [^favorite]: ちなみに私が好きなフォントは 霞白藤 / 筑紫アンティークゴシック / Outfit / はるかぜ です
 
 [^coupling]: 誰か推しフォントカップリングの話をしましょう。Outfit と Noto Sans JP もなかなか似合ってます
+
+[^typesetting]: 以前の雙峰祭の Web サイトでは、文字の種類ごとに `span` で囲んで、フォントやアキを調整していたようです。[筑波大学学園祭 Web サイト構築の舞台裏｜Zenn](https://zenn.dev/inaniwaudon/articles/e4d6d326c4c18b#%E7%B5%84%E7%89%88)
