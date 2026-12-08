@@ -71,8 +71,8 @@ Web における和欧混植の基本知識については別記事で扱って�
 `text-spacing-trim` は、全角の約物が持っているアキを詰めるための CSS です。  
 `」「`のように連続する約物間のアキを詰めたり、行頭の始め括弧を半角サイズにしたりできます。
 
-ただ、`text-spacing-trim` に対応しているのは Chromium 系ブラウザだけで、Safari や Firefox には対応していませんでした。  
-ブラウザ実装状況に関わらず、統一的に詰めれないかと考え、`font-feature-settings` で `chws`、`halt`、`palt` を試してみました。
+ただ、`text-spacing-trim` に対応しているのは Chromium 系ブラウザだけで、Safari や Firefox は対応していませんでした。  
+ブラウザ実装状況に関わらず、統一的に詰められないかと考え、`font-feature-settings` で `chws`、`halt`、`palt` を試してみました。
 
 どれも、フォントの中に入っているデータを使って字幅を調整する OpenType の機能（フィーチャー）です。
 
@@ -83,7 +83,7 @@ Web における和欧混植の基本知識については別記事で扱って�
 <figure><img src="/images/posts/notofit-jp/trim.png" alt="Noto Sans JP での約物の詰め方の比較" width="2300" height="1120" loading="lazy" /><figcaption>上から Chrome の既定、詰めない、halt、palt</figcaption></figure>
 
 `chws` は、Noto Sans JP がそもそも持っていないので無反応です。  
-`halt` と `palt` は、行の中にぽつんとある`、`や`。`まで半角にしちゃうので、逆に詰めすぎてしまいます。`palt` に至っては、かなや漢字まで詰めます。  
+`halt` と `palt` は、行の中にぽつんとある`、`や`。`まで半角にしちゃうので、逆に詰めすぎてしまいます。`palt` に至っては、かなまで詰めます。  
 まあ、どれも各機能の仕様どおりの結果で、試すまでもなく分かることではあるのですが...
 
 結局 Noto Sans JP の場合、CSS だけだと約物以外も含めて「全部詰める」か「詰めない」かの両極端になりがちで、ちょうどいいところを作るのは難しそうでした。  
@@ -179,7 +179,7 @@ W3C の発行する日本語組版の要件 [JLreq](https://www.w3.org/TR/jlreq/
 ### かなの字幅
 
 かなと全角英数字は、`palt` を使ったときと同じ詰まり具合になるように、字幅とグリフの左右の位置そのものを変更しました。  
-CSS で `palt` を指定しなくても最初から詰まった状態になります。特に仮名を比較すると、そのつまり具合が分かりやすいと思います。
+CSS で `palt` を指定しなくても最初から詰まった状態になります。特にかなを比較すると、その詰まり具合が分かりやすいと思います。
 
 <figure><img src="/images/posts/notofit-jp/palt.png" alt="かなの字幅の比較" width="2000" height="1040" loading="lazy" /><figcaption>上が全角のまま、下が Notofit JP の字幅</figcaption></figure>
 
@@ -194,7 +194,7 @@ CSS で `palt` を指定しなくても最初から詰まった状態になり�
 このとき、よく使う文字同士を同じファイルにまとめておくほど、読み込むファイルは少なく済みます。  
 そこで文字の使用頻度をもとにサブセット化されている Google Fonts の Noto Sans JP の分け方をそのまま流用しました。
 
-なおブラウザは別ファイルにある文字同士にはカーニングが適用されないのですが、Google Fonts の分け方だと約物が11個のファイルに散らばっていたため、約物だけは一つのファイルになるように分け方を変更しています。
+なおブラウザでは、別ファイルにある文字同士にカーニングが適用されないのですが、Google Fonts の分け方だと約物が11個のファイルに散らばっていたため、約物だけは一つのファイルになるように分け方を変更しています。
 
 ### フォントの合成
 
@@ -202,8 +202,6 @@ Outfit と Noto Sans JP の合成には、[ofl-font-baker](https://github.com/ya
 それ以外の約物やかな、個別グリフの調整とサブセット化には、Python のライブラリ [fontTools](https://fonttools.readthedocs.io/) を使っています。
 
 詳しい処理は [GitHub](https://github.com/PocoPota/notofit-jp) で公開しているので、気になる方はぜひ見てみてください。
-
-<!-- ここまで確認済み -->
 
 ## 雙峰祭公式 Web サイトへの導入
 
