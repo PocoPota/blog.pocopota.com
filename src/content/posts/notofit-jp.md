@@ -3,14 +3,6 @@ title: "Outfit と Noto Sans JP の混植フォントを作った話"
 date: 2026-11-23T12:00:00+09:00
 ---
 
-<!-- 直近で実装を担当した筑波大学学園祭「雙峰祭」の公式 Web サイトでは、Outfit と Noto Sans JP[^favorite]を用いました〜
-
-今回のプロジェクトでは和欧混植を行い、和文フォントとして Noto Sans JP を、欧文フォントとして Outfit を用いることにしました。[^coupling]
-
-![Noto Sans JP と Outfit のサンプル](/images/posts/notofit-jp/fonts.png)
-
-和欧混植の基本と、CSS での調整方法は、シリーズ「[Webにおけるフォント](/series/web-font/)」の記事にまとめています。 -->
-
 この記事は [jsys･kosen アドカレ 2026](https://adventar.org/calendars/13396) の8日目の記事です。  
 前日は[隣人](https://x.com/ActorCrow)の[広報物ユニバーサルデザインについて考えてみたよ](https://note.com/actorcrow/n/n140995d5c75a)でした。  
 私も最近 Web a11y などに興味があります。  
@@ -146,7 +138,44 @@ CSS の指定やブラウザの違いに振り回されないようにします�
 Outfit も Noto Sans JP もバリアブルフォントですが、バリアブルのまま合成するには、ウェイトによるグリフの変化（`gvar`）まで統合する必要があります。  
 さすがに大変そうなので、ウェイトごとの静的フォントにしました。（今後に期待）
 
-## フォントを作るぞ！
+## フォントでの調整
+
+ここからは、実際にどのように何を調整したかなどを紹介していきます。
+
+### 欧文の調整
+
+Outfit を和文に合わせるため、大きさ・位置・太さを調整します。  
+ちょうどいい値は、和文と欧文を実際に並べてみないと決まりません。  
+なので、プレビューを見ながら値を決められる調整ツールを作りました。
+
+<figure><img src="/images/posts/notofit-jp/tuner.png" alt="和欧調整ツールの画面" width="3200" height="2200" loading="lazy" /><figcaption>和欧調整ツール</figcaption></figure>
+
+以下は、ウェイト400での調整です。
+
+**大きさと位置**  
+そのまま並べると、欧文が小さく、少し低く見えます。  
+Noto Sans JP と大きさを合わせるため、Outfit のフォントサイズを1.05倍に拡大しました。  
+ついでに拡大するとグリフはベースラインを基準に大きくなるので、和文との高さもある程度揃ったため、垂直位置の調整はほとんどしていません。
+
+<figure><img src="/images/posts/notofit-jp/step-size.png" alt="欧文の大きさと位置の調整前後" width="2000" height="760" loading="lazy" /><figcaption>上が調整前、下が拡大後。赤線は「国」の上端と下端</figcaption></figure>
+
+**太さ**  
+フォントサイズを大きくすると、その分、線も太くなってしまいます。そのため Noto Sans JP がウェイト400なのに対し、Outfit はウェイト330を使うようにし、少し細くしています。
+
+<figure><img src="/images/posts/notofit-jp/step-weight.png" alt="欧文の太さの調整前後" width="2000" height="760" loading="lazy" /><figcaption>上が欧文ウェイト400、下が欧文ウェイト330（和文はどちらも400）</figcaption></figure>
+
+**個別のグリフの位置**  
+他と比べて位置の低い`:`は、個別に位置を調整しました。  
+欧文として自然な位置（x-height の中心）と、和文の「：」の位置を目安に、目で見て決めています。
+
+<figure><img src="/images/posts/notofit-jp/glyph-shift.png" alt="個別グリフ調整ツールの画面" width="2560" height="1352" loading="lazy" /><figcaption>個別グリフ調整ツール。赤が調整前の位置</figcaption></figure>
+
+ほかにも、次の記号の位置を調整しています。
+
+- **上げたもの**：`;`、括弧（`()` `[]` `{}`）、引用符（`"` `'`）、`*`、`/`
+- **下げたもの**：`!`、`?`
+
+<figure><img src="/images/posts/notofit-jp/step-glyph.png" alt="記号の位置の調整前後" width="2000" height="760" loading="lazy" /><figcaption>上が調整前、下が Notofit JP</figcaption></figure>
 
 ## まとめ
 
