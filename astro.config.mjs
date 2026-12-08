@@ -34,15 +34,20 @@ const headingPhrases = {
 		if (parent?.type !== "element") return;
 		const phrases = budouxParser.parse(node.value);
 		if (phrases.length < 2) return;
-		ctx.replaceNode(
-			node,
-			phrases.flatMap((value, i) => [
-				...(i > 0
-					? [{ type: "element", tagName: "wbr", properties: {}, children: [] }]
-					: []),
-				{ type: "text", value },
-			]),
-		);
+		/** @type {import("hast").ElementContent[]} */
+		const children = [];
+		phrases.forEach((value, i) => {
+			if (i > 0) {
+				children.push({
+					type: "element",
+					tagName: "wbr",
+					properties: {},
+					children: [],
+				});
+			}
+			children.push({ type: "text", value });
+		});
+		ctx.replaceNode(node, children);
 	},
 };
 
