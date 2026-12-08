@@ -11,7 +11,7 @@ date: 2026-11-23T12:00:00+09:00
 また jsys・kosen が活発すぎるが故、[アドカレ2](https://adventar.org/calendars/13400)、[アドカレ3](https://adventar.org/calendars/13729) も立っています。  
 個性あふれるメンバーが各々書いていて面白いと思うので、是非読んでください！
 
-<iframe src="https://adventar.org/calendars/13396/embed" width="100%" height="400" frameborder="0" loading="lazy"></iframe>
+<iframe src="https://adventar.org/calendars/13396/embed" width="100%" height="365"frameborder="0" loading="lazy"></iframe>
 
 ---
 
@@ -128,7 +128,7 @@ Outfit と Noto Sans JP を素のまま並べると、欧文が和文より少�
 
 **Noto Sans JP の置き換えにする**  
 フォントの指定以外をできるだけ変えずに、リプレイスできるようにします。  
-そのため和文の字面の大きさ・行の高さ・字送りは Noto Sans JP から変えず、Outfit を和文に合わせるように調整します。
+そのため和文の字面の大きさ・行の高さは Noto Sans JP から変えず、Outfit を和文に合わせるように調整します。
 
 **調整はフォントに埋め込む**  
 CSS の指定やブラウザの違いに振り回されないようにします。
@@ -177,11 +177,87 @@ Noto Sans JP と大きさを合わせるため、Outfit のフォントサイズ
 
 <figure><img src="/images/posts/notofit-jp/step-glyph.png" alt="記号の位置の調整前後" width="2000" height="760" loading="lazy" /><figcaption>上が調整前、下が Notofit JP</figcaption></figure>
 
-## まとめ
+### 約物のアキ
 
-- 合成Webフォント制作ツール作りたいかも
-- 和文のツメは結局読みやすいのか問題。少し狭い気もする。
-  - https://www.unprinted.design/articles/should-japanese-body-text-be-kerned/
+和文フォントの約物は、全角の枠の半分が字面、残りの半分がアキになるように作られています。（たとえば`「`は右半分、`」`は左半分が字面です）  
+単独で出てくるときはこのままで問題ありませんが、`」「`のように続くとアキが重なり、全角分のスペースが間にできてしまいます。
+
+W3C の発行する日本語組版の要件 [JLreq](https://www.w3.org/TR/jlreq/?lang=ja) では、この間は二分アキ（全角の半分）とされています。  
+そこで Notofit JP では、約物の字幅は全角のまま、隣り合ったときだけ [`kern`](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ko#tag-kern)（特定の文字の組み合わせの間隔を調整する OpenType の機能。いわゆるカーニング）で半角ぶん詰めることにしました。
+
+具体的には、約物を始め括弧類・終わり括弧類・句点読点類・中点類の4つに分類し、組み合わせごとに詰める量を [`GPOS`](https://learn.microsoft.com/en-us/typography/opentype/spec/gpos) テーブル（グリフ位置を調整するための情報を入れる場所）に書き込んでいます。
+
+<figure><img src="/images/posts/notofit-jp/yakumono.png" alt="約物のアキの比較" width="2000" height="600" loading="lazy" /><figcaption>上が全角ベタの Noto Sans JP、下が Notofit JP</figcaption></figure>
+
+なお、Noto Sans JP にもともと入っていた `palt` と `halt` は削除しました。どちらも約物を半角にするので、残しておくと `kern` と二重に詰まるおそれがあるためです。  
+たとえば`」「`は本来2文字分の幅で、`kern` で詰めると1.5文字分になります。ここに `palt` も加わると0.5文字分になり、括弧同士が潰れてしまいます。
+
+### かなの字幅
+
+かなと全角英数字は、`palt` を使ったときと同じ詰まり具合になるように、字幅とグリフの位置そのものを変更しました。  
+CSS で `palt` を指定しなくても最初から詰まった状態になります。特に仮名を比較すると、そのつまり具合が分かりやすいと思います。
+
+<figure><img src="/images/posts/notofit-jp/palt.png" alt="かなの字幅の比較" width="2020" height="360" loading="lazy" /><figcaption>上が全角のまま、下が Notofit JP の字幅</figcaption></figure>
+
+### サブセットの分割
+
+和文フォントは文字数が多いため、どうしてもファイルサイズが大きくなってしまいます。  
+そこで Google Fonts などのサービスでは、フォントをサブセット化して配信しています。
+
+サブセット化とは、フォントに収録されている文字を小さなファイルに分けておき、必要なものだけを読み込めるようにする手法です。  
+どのファイルにどの文字が入っているかを `@font-face` の [`unicode-range`](https://developer.mozilla.org/ja/docs/Web/CSS/@font-face/unicode-range) に書いておくと、ブラウザがページで使われている文字に合わせて読み込んでくれます。
+
+このとき、よく使う文字同士を同じファイルにまとめておくほど、読み込むファイルは少なく済みます。  
+そこで文字の仕様頻度をもとに作られているサブセット化がなされている Google Fonts の Noto Sans JP の分け方をそのまま流用しました。
+
+なおブラウザは別ファイルにある文字同士にはカーニングが適用されないのですが、Gogole Fonts の分け方だと約物が11個のファイルに散らばっていたため、約物だけは一つのファイルになるように分け方を変更しています。  
+最終的に、ウェイトごとに125個のファイル（平均23KB ほど）に分かれています。
+
+## 雙峰祭 Web サイトへの導入
+
+Notofit JP は npm のパッケージとして公開して、雙峰祭のサイトではそれを読み込んでいます。  
+サイト側の CSS は、これだけになりました。
+
+```css
+html {
+  text-autospace: normal;
+  font-kerning: normal;
+}
+```
+
+約物の詰めはフォント側で決めていて、`text-spacing-trim` は Notofit JP にはそもそも効かないので、外しました。
+
+サイトには、ほかの局からもらった原稿も載せています。  
+その原稿には「10:00〜15:00(14:30受付終了)」のように、半角の括弧や、和文と欧文の間の半角スペースが入っていることがありました。
+
+こうした見た目のためのアキは、本来は原稿ではなく、組版の側で担保するものです。  
+和欧間のアキは `text-autospace` が、括弧まわりのアキは Notofit JP の `kern` が面倒を見てくれるので、半角の括弧は全角にし、和欧間の半角スペースは削除するように、原稿を適宜直しました。
+
+`font-kerning: normal` を書いているのは、ブラウザによって約物の `kern` の効き方が違ったからです。  
+同じ文でも、ブラウザによって約物が詰まったり、詰まらなかったりしました。
+
+<figure><img src="/images/posts/notofit-jp/kern.png" alt="kern の有無による約物の詰めの比較" width="1900" height="600" loading="lazy" /><figcaption>上が kern が効いたとき、下が効かないとき（Chrome で再現）</figcaption></figure>
+
+Chromium ではどの組み合わせでも効きましたが、Firefox は [`font-kerning`](https://developer.mozilla.org/ja/docs/Web/CSS/font-kerning) に `normal` を指定しないと効きません。  
+WebKit は、`」「`のように間で改行してもいい組み合わせだと効きません。これは CSS でもどうにもならないので、受け入れることにしました。
+
+## おわりに
+
+色々混植の調整をしてきましたが、改めて記事を書きながらフォントをじっくり見ていると、もう少し拡大した方が良かったか...？とか位置の微調整がもう少し必要か...？とか気になってきます。
+
+まだいくつか残っている問題もあり、たとえば行頭に来た始め括弧のアキは詰められていません。  
+`kern` は隣り合う文字の間隔を調整するものなので、前に文字のない行頭では効かないんです。
+
+また和文も詰めましたが、これが Web 上で結局読みやすいのかは、個人的にまだ悩みどころです。やはりベタ組みにしたり、`palt` で詰めた後に全体の字間をもう少し空けたりした方が、読みやすかった可能性もあります。[^jp-kern]
+
+ちなみに、こうした合成 Web フォントの制作ツールを作る兆しも、なきにしもあらずです。
+
+Notofit JP の使われた、第52回雙峰祭公式 Web サイトは以下から閲覧することができます。  
+https://52nd.sohosai.com/
+
+フォント以外にも、沢山のこだわりが詰まっているので、雙峰祭は終わっていますが、ぜひ見ていってください！
+
+jsys・kosen アドカレには今後もまだ寄稿予定なので、お楽しみに！
 
 ## 参考文献
 
@@ -195,3 +271,5 @@ Noto Sans JP と大きさを合わせるため、Outfit のフォントサイズ
 [^coupling]: 誰か推しフォントカップリングの話をしましょう。Outfit と Noto Sans JP もなかなか似合ってます
 
 [^typesetting]: 以前の雙峰祭の Web サイトでは、文字の種類ごとに `span` で囲んで、フォントやアキを調整していたようです。[筑波大学学園祭 Web サイト構築の舞台裏｜Zenn](https://zenn.dev/inaniwaudon/articles/e4d6d326c4c18b#%E7%B5%84%E7%89%88)
+
+[^jp-kern]: [日本語の本文はベタ組みで良いのか？ メディアサービスのデザインから考えるユーザーの慣れと読みやすさの関係](https://www.unprinted.design/articles/should-japanese-body-text-be-kerned/)
