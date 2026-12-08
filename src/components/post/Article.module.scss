@@ -60,6 +60,9 @@
 			font-feature-settings: "palt";
 			line-height: 1.6;
 			letter-spacing: 0.05em;
+			// headingPhrases プラグインで入れた <wbr> の位置でだけ改行する
+			word-break: keep-all;
+			overflow-wrap: anywhere;
 		}
 
 		h2 {

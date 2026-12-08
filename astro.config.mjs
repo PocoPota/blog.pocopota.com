@@ -2,6 +2,7 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { loadDefaultJapaneseParser } from "budoux";
 
 /** @type {import("satteri").HastPluginDefinition} */
 const externalLinksInNewTab = {
@@ -17,13 +18,43 @@ const externalLinksInNewTab = {
 	},
 };
 
+const budouxParser = loadDefaultJapaneseParser();
+const headingTags = new Set(["h2", "h3", "h4", "h5", "h6"]);
+
+// 本文の見出しのテキストを文節で区切り、間に <wbr> を入れる。
+// CSS の word-break: keep-all と組み合わせて、文節の途中で改行しないようにする
+/** @type {import("satteri").HastPluginDefinition} */
+const headingPhrases = {
+	name: "heading-phrases",
+	text(node, ctx) {
+		let parent = ctx.parent(node);
+		while (parent?.type === "element" && !headingTags.has(parent.tagName)) {
+			parent = ctx.parent(parent);
+		}
+		if (parent?.type !== "element") return;
+		const phrases = budouxParser.parse(node.value);
+		if (phrases.length < 2) return;
+		ctx.replaceNode(
+			node,
+			phrases.flatMap((value, i) => [
+				...(i > 0
+					? [{ type: "element", tagName: "wbr", properties: {}, children: [] }]
+					: []),
+				{ type: "text", value },
+			]),
+		);
+	},
+};
+
 // https://astro.build/config
 export default defineConfig({
 	site: "https://blog.pocopota.com",
 	trailingSlash: "always",
 	integrations: [sitemap()],
 	markdown: {
-		processor: satteri({ hastPlugins: [externalLinksInNewTab] }),
+		processor: satteri({
+			hastPlugins: [externalLinksInNewTab, headingPhrases],
+		}),
 		shikiConfig: {
 			theme: "github-light",
 		},
