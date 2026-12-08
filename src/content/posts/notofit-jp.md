@@ -1,6 +1,6 @@
 ---
-title: "Outfit と Noto Sans JP の混植フォントを作った話"
-date: 2026-12-08T12:00:00+18:00
+title: "雙峰祭のサイトのために混植フォントを作った話"
+date: 2026-12-08T12:00:00+09:00
 ---
 
 この記事は [jsys･kosen アドカレ 2026](https://adventar.org/calendars/13396) の8日目の記事です。  
