@@ -70,7 +70,7 @@ date: 2026-12-15T21:00:00+09:00
 jsys・kosen が活発すぎるが故、アドカレ1, 2, 3 が立っています。
 個性あふれるメンバーが色々書いていて面白いので、是非読んでください！
 
-<!-- <iframe src="https://adventar.org/calendars/13400/embed" width="100%" height="362" frameborder="0" loading="lazy" style="display: block"></iframe> -->
+<iframe src="https://adventar.org/calendars/13400/embed" width="100%" height="362" frameborder="0" loading="lazy" style="display: block"></iframe>
 
 ---
 
@@ -80,6 +80,36 @@ Wow! みなさん元気でしょうか。PocoPotaです。
 
 ちなみにデザインの話に関しては、同日公開の[りみさんの記事]()にて紹介されているので、是非読んでください。
 
+https://52ns.sohosai.com
+
 ![](/images/posts/sohosai-web/wow-web.png)
 
-## jsys
+## はじめに
+
+私が所属している「筑波大学学園祭実行委員会 情報メディアシステム局」、通称 jsys では、各種Webやシステムの開発、映像制作、生配信の撮影・放送等を行っています。
+
+https://github.com/sohosai
+
+jsys では11月に実施される雙峰祭に向けて、本祭1ヶ月前ほどから、公式情報を掲載する Web サイトの作成をしています。デザインから実装、公開までを一手に担っています。
+
+今年度の Web 制作の大部分はデザイン担当2人、実装担当1人（私）で担っていました。
+私はWeb担当長として動いており、マネジメントから実装、デザインへの口出しまでできる立場だったので、今年の公式 Web サイトはめちゃくちゃ気合を入れて作るぞ！！と当初から考えていました。
+
+## 情報設計
+
+## 技術選定
+
+- astro-template26
+- lefthookのバグを踏んだ話
+
+## デザインと実装
+### 組版
+### FV
+### モーション類
+### TanPoPo 埋め込み
+### 印刷
+### 404ページ
+### レスポンシブ
+
+## おわりに
+- 作業時間
