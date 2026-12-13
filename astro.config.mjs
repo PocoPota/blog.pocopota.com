@@ -4,6 +4,8 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { loadDefaultJapaneseParser } from "budoux";
 
+import { linkCard } from "./src/lib/link-card.ts";
+
 /** @type {import("satteri").HastPluginDefinition} */
 const externalLinksInNewTab = {
 	name: "external-links-in-new-tab",
@@ -58,7 +60,7 @@ export default defineConfig({
 	integrations: [sitemap()],
 	markdown: {
 		processor: satteri({
-			hastPlugins: [externalLinksInNewTab, headingPhrases],
+			hastPlugins: [linkCard, externalLinksInNewTab, headingPhrases],
 		}),
 		shikiConfig: {
 			theme: "github-light",
