@@ -301,6 +301,27 @@
 			color: var(--color-text-light);
 			border-top: 1px solid var(--color-border);
 		}
+
+		// 注釈番号のそばに出す注釈の内容。位置は footnote-popover.ts で決める
+		.footnote-popover {
+			position: absolute;
+			inset: auto;
+			width: max-content;
+			max-width: min(24rem, calc(100vw - 2rem));
+			padding: 0.75rem 1rem;
+			margin: 0;
+			font-size: 0.875rem;
+			line-height: 1.7;
+			color: var(--color-text);
+			background-color: var(--color-bg);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-md);
+			box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+			> :last-child {
+				margin-bottom: 0;
+			}
+		}
 	}
 }
 
