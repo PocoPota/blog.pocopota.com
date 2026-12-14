@@ -229,12 +229,98 @@
 			border-top: 1px solid var(--color-border);
 		}
 
+		// linkCard プラグインが URL だけの段落から作るカード
+		.link-card {
+			display: flex;
+			margin: 0 0 1.5rem;
+			overflow: hidden;
+			line-height: 1.6;
+			color: var(--color-text);
+			text-decoration: none;
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-md);
+
+			&:hover,
+			&:focus-visible {
+				color: var(--color-text);
+				background-color: var(--color-bg-sub);
+			}
+
+			img {
+				flex-shrink: 0;
+				width: auto;
+				max-width: 50%;
+				height: 8rem;
+				object-fit: cover;
+				border-radius: 0;
+
+				@media (max-width: 600px) {
+					max-width: 40%;
+					height: 6rem;
+				}
+			}
+		}
+
+		.link-card-body {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			gap: 0.25rem;
+			justify-content: center;
+			min-width: 0;
+			padding: 0.5rem 1.25rem;
+
+			@media (max-width: 600px) {
+				padding: 0.5rem 0.875rem;
+			}
+		}
+
+		.link-card-title,
+		.link-card-description,
+		.link-card-host {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.link-card-title {
+			font-size: 0.9375rem;
+			font-weight: 500;
+		}
+
+		.link-card-description,
+		.link-card-host {
+			font-size: 0.75rem;
+			color: var(--color-text-light);
+		}
+
 		.footnotes {
 			padding-top: 1.5rem;
 			margin-top: 3.5rem;
 			font-size: 0.875rem;
 			color: var(--color-text-light);
 			border-top: 1px solid var(--color-border);
+		}
+
+		// 注釈番号のそばに出す注釈の内容。位置は footnote-popover.ts で決める
+		.footnote-popover {
+			position: absolute;
+			inset: auto;
+			width: max-content;
+			max-width: min(24rem, calc(100vw - 2rem));
+			padding: 0.75rem 1rem;
+			margin: 0;
+			font-size: 0.875rem;
+			line-height: 1.7;
+			color: var(--color-text);
+			background-color: var(--color-bg);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-md);
+			box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+			> :last-child {
+				margin-bottom: 0;
+			}
 		}
 	}
 }
