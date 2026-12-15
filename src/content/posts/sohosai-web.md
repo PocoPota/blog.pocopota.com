@@ -145,7 +145,7 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 
 テストでは、タブを自動で大量に開いてみたり、[stress-ng](https://github.com/ColinIanKing/stress-ng) で PC に負荷をかけてみたり。まさか Web 開発で stress-ng を使うなんて、思ってもいませんでしたね。
 
-<figure><video src="/images/posts/sohosai-web/firefox-tabs.mp4" width="960" height="540" style="height: auto" muted playsinline controls preload="metadata"></video><figcaption>タブが自動で大量に開かれていくおもしろ映像（2倍速）</figcaption></figure>
+<figure><video src="/images/posts/sohosai-web/firefox-tabs.mp4" width="960" height="540" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>タブが自動で大量に開かれていくおもしろ映像（2倍速）</figcaption></figure>
 
 ### 印刷
 
