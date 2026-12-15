@@ -210,6 +210,21 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 <figure><video src="/images/posts/sohosai-web/firefox-tabs.mp4" width="960" height="540" style="height: auto" muted playsinline controls preload="metadata"></video><figcaption>タブが自動で大量に開かれていくおもしろ映像（2倍速）</figcaption></figure>
 
 ### 印刷
+
+私の知っている限りこのギミックに気づいた人はいなさそうでしたが、隠し要素として、Web ページを印刷しようとするとそぽたんが現れます。[^sopotan]
+
+<figure><img src="/images/posts/sohosai-web/print-pages.webp" alt="トップページを印刷した4ページ分。ページごとに、紙の上や下、左の縁からそぽたんが顔を出している" width="1744" height="600" loading="lazy" /><figcaption>トップページを印刷したところ</figcaption></figure>
+
+そぽたんは、印刷するときのみ適用される CSS（`@media print`）を用いて表示しています。ページごとに異なる場所に隠れるようになっています。[^print-chromium]
+
+印刷にギミックを仕込むなら、肝心のページがちゃんと刷れないと話になりません。印刷用 CSS を書く前だと、ファーストビューは背景が抜けて、こんな状態で刷られてしまいます。
+
+<figure><img src="/images/posts/sohosai-web/print-before-after.webp" alt="ファーストビューを印刷した結果の比較。左の調整前は写真や帯の背景が消えて白い隙間だらけになり、ロゴも消えている。右の調整後は画面と同じ見た目で刷れている" width="1300" height="900" loading="lazy" /><figcaption>印刷用の CSS を書く前（左）と後（右）</figcaption></figure>
+
+`@media print` では、横に流れるカードを折り返して並べるなど、レイアウトを紙に合わせて組み直したり、アニメーションを止めて完成した状態で刷ったりしています。また、ブレンドモードは PDF にすると再現されないことがあるので、ファーストビューは印刷のときだけ、あらかじめ合成しておいた画像に差し替えています。
+
+初めて印刷用の CSS を書きましたね。レスポンシブ EXTRA かな。
+
 ### 404ページ
 ### レスポンシブ
 <!--
@@ -243,3 +258,7 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 [^mr-wow]: 映像としても実装を考えたとしても
 
 [^mr]: MRくんにモーションを依頼した時点で、大変な実装になることは目に見えていた...
+
+[^print-chromium]: ページごとに位置を変えられるのは Chromium 系のブラウザだけです。ほかのブラウザでは、全ページ同じ位置に1体だけ出します。
+
+[^sopotan]: かくれんぼはそぽたんの勝ち
