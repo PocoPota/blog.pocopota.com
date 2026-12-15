@@ -35,7 +35,7 @@ jsys では11月に実施される雙峰祭に向けて、本祭1ヶ月前ほど
 
 幸い、やる気も実力も強いこだわりも[^kodawari]兼ね備えた、最高のデザイナー2人に恵まれ、素晴らしい Web が作れたので、紹介しようと思います。
 
-<figure><img src="/images/posts/sohosai-web/oarai.JPG" alt="デザインの2人と大洗に朝日の写真を撮りに深夜ドライブをしている図（曇だった）" loading="lazy" /><figcaption>デザインの2人と大洗に朝日の写真を撮りに深夜ドライブをしている図（曇だった）</figcaption></figure>
+<figure><img src="/images/posts/sohosai-web/oarai.JPG" alt="デザインの2人と大洗に朝日の写真を撮りに深夜ドライブをしている図（曇りだった）" loading="lazy" /><figcaption>デザインの2人と大洗に朝日の写真を撮りに深夜ドライブをしている図（曇りだった）</figcaption></figure>
 
 ## 情報設計
 
@@ -52,13 +52,13 @@ jsys では11月に実施される雙峰祭に向けて、本祭1ヶ月前ほど
 
 <figure><img src="/images/posts/sohosai-web/committee.webp" alt="企画ごとに画像、日時、場所、説明をまとめたカードが2列に並ぶ一覧ページ" width="2320" height="2160" loading="lazy" /><figcaption>委員会企画一覧ページ</figcaption></figure>
 
-他にも1ページに長くまとまっており、かつ「ご案内」という抽象的なタイトルの付いていた来場者向けの案内を内容ごとにいくつかのページに分けたり、例年注目度の高い委員会企画である「[お笑い企画](https://52nd.sohosai.com/committee/owarai)」等の特設ページを新設しました。
+他にも1ページに長くまとまっており、かつ「ご案内」という抽象的なタイトルの付いていた来場者向けの案内を内容ごとにいくつかのページに分けたり、例年注目度の高い委員会企画である「[お笑い企画](https://52nd.sohosai.com/committee/owarai)」等の特設ページを新設したりしました。
 
 ## 技術選定
 
 Astro, SCSS で開発し、Cloudflare Workers にデプロイしています。実装にあたって、まず Astro のテンプレートから自作しました。
 
-先ほど紹介したそぽたんWebでも、同じテンプレートベースで開発しています。実装しながら色々を変えているので、テンプレートと本番環境が同一な訳ではないですが...
+先ほど紹介したそぽたんWebでも、同じテンプレートベースで開発しています。実装しながら色々と変えているので、テンプレートと本番環境が同一な訳ではないですが...
 
 https://github.com/sohosai/astro-template26
 
@@ -106,7 +106,7 @@ https://blog.pocopota.com/notofit-jp/
 
 <figure><video src="/images/posts/sohosai-web/mr_fv.mp4" width="1280" height="720" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>MRくんが作ってくれたモーション</figcaption></figure>
 
-かなり Wow! [^mr-wow] なモーションが出来上がりました。しかし動画のままだとレスポンシブに対応できず、このままは使えません。この映像をベースに、実装に落とし込む必要があります。気合ですね。例えば、ロゴは10個のパーツに分け[^logo-parts]、動画を1コマずつ分解し、パーツごとの拡大率や位置、タイミングを測り、5%刻みの `@keyframes` に写していき、CSS アニメーションとして実現します。[^css-only]
+かなり Wow! [^mr-wow] なモーションが出来上がりました。しかし動画のままだとレスポンシブに対応できず、このままでは使えません。この映像をベースに、実装に落とし込む必要があります。気合ですね。例えば、ロゴは10個のパーツに分け[^logo-parts]、動画を1コマずつ分解し、パーツごとの拡大率や位置、タイミングを測り、5%刻みの `@keyframes` に写していき、CSS アニメーションとして実現します。[^css-only]
 
 ```scss
 // 「W」の動き
@@ -133,9 +133,9 @@ https://blog.pocopota.com/notofit-jp/
 
 <figure><img src="/images/posts/sohosai-web/logo-black.webp" alt="iPhone で表示したファーストビュー。ロゴの「Wow!」と「2026」が真っ黒になっている" width="922" height="730" loading="lazy" /><figcaption>iPhone で真っ黒になったロゴ</figcaption></figure>
 
-こちらは無事に直せたのですが、一番大変だったのが Firefox のパフォーマンス改善です。FireFox だとファーストビューを開いておくだけでありえないくらい重くなり、最悪の場合 PC がフリーズする状態でした。
+こちらは無事に直せたのですが、一番大変だったのが Firefox のパフォーマンス改善です。Firefox だとファーストビューを開いておくだけでありえないくらい重くなり、最悪の場合 PC がフリーズする状態でした。
 
-Chrome や Safari は動く要素だけを別の層に分けて動かしていて、Firefox は何かが動くたびに、その部分を後ろの写真などを全部まとめて描き直すようです。[^webrender] ファーストビューは全面で「Wow!」が流れているので、ほぼ全体を描き直し続けていたようです。そのため Firefox ではトップページを表示しているだけで、GPU にかなりの負荷がかかっていたようです。[^uso] [^debug]
+Chrome や Safari は動く要素だけを別の層に分けて動かしていますが、Firefox は何かが動くたびに、その部分を後ろの写真なども全部まとめて描き直すようです。[^webrender] ファーストビューは全面で「Wow!」が流れているので、ほぼ全体を描き直し続けていたようです。そのため Firefox ではトップページを表示しているだけで、GPU にかなりの負荷がかかっていたようです。[^uso] [^debug]
 
 画面外ではアニメーションを止めたり、SVG を PNG や WebP など描画の軽い形式に変えたり、アニメーションを毎秒30コマに間引いたりと色々試しましたが、それでも改善はみられませんでした。
 
@@ -155,7 +155,7 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 
 そぽたんは、印刷するときのみ適用される CSS（`@media print`）を用いて表示しています。ページごとに異なる場所に隠れるようになっています。[^print-chromium]
 
-印刷にギミックを仕込むなら、肝心のページがちゃんと刷れないと話になりません。印刷用 CSS を書く前だと、ファーストビューは背景が抜けて、こんな状態で刷られてしまいます。
+印刷にギミックを仕込むなら、肝心のページがちゃんと刷れないと話になりません。印刷用の CSS を書く前だと、ファーストビューは背景が抜けて、こんな状態で刷られてしまいます。
 
 <figure><img src="/images/posts/sohosai-web/print-before-after.webp" alt="ファーストビューを印刷した結果の比較。左の調整前は写真や帯の背景が消えて白い隙間だらけになり、ロゴも消えている。右の調整後は画面と同じ見た目で刷れている" width="1300" height="900" loading="lazy" /><figcaption>印刷用の CSS を書く前（左）と後（右）</figcaption></figure>
 
@@ -169,7 +169,7 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 
 <figure><img src="/images/posts/sohosai-web/sohojinja.webp" alt="雙峰神社。ガラスでできた神社と参道があり、参道の中央に「おみくじを引く」ボタンがある" width="1000" height="920" loading="lazy" /><figcaption>404ページの下にある雙峰神社</figcaption></figure>
 
-おみくじの結果共有周りだけちょっとだけ手伝いました。
+おみくじの結果共有周りだけ、ちょっと手伝いました。
 
 おみくじの結果は `/sohojinja/3308` のような結果ごとの URL で共有でき、そのリンクには結果ごとに違う OGP 画像が表示されます。
 
