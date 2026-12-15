@@ -204,9 +204,9 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 
 デザイン作業会にもずっと顔を出し、各種デザインやモーション含めてかなり綿密にすり合わせができたことも良かったと思います。
 
-<figure><img src="/images/posts/sohosai-web/commit-hours.webp" alt="時間帯ごとのコミット数のヒストグラム。668件のうち36%が0〜5時台で、深夜3時台が61件と最も多く、朝6時台は0件" width="1440" height="880" loading="lazy" /><figcaption>私のコミット668件の時間帯</figcaption></figure>
-
 コミット履歴を漁ってみると、コミットの36%が深夜0〜5時台で、一番多いのは深夜3時台だったようです。かなりインド人といった生活を送っていたようです👳[^indian]
+
+<figure><img src="/images/posts/sohosai-web/commit-hours.webp" alt="時間帯ごとのコミット数のヒストグラム。668件のうち36%が0〜5時台で、深夜3時台が61件と最も多く、朝6時台は0件" width="1440" height="880" loading="lazy" /><figcaption>私のコミット668件の時間帯</figcaption></figure>
 
 最後になりますが、デザインの2人をはじめ、Web 制作に関わってくれた皆さま、大変ありがとうございました！来年もこれを超える Web サイトを期待しています！
 
