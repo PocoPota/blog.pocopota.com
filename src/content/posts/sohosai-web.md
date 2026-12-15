@@ -104,7 +104,7 @@ https://blog.pocopota.com/notofit-jp/
 
 ある程度デザインが固まった段階で、ﾂﾖﾂﾖ映像制作erの[MRくん](https://x.com/MR_klis25)にモーション案を映像で作ってもらいました。[^mr] ありがとう！！
 
-<figure><video src="/images/posts/sohosai-web/mr_fv.mp4" width="1280" height="720" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>MRくんが作ってくれたモーション</figcaption></figure>
+<figure><video src="/images/posts/sohosai-web/mr_fv.mp4" width="1280" height="720" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>MR くんが作ってくれたモーション（MR くん提供）</figcaption></figure>
 
 かなり Wow! [^mr-wow] なモーションが出来上がりました。しかし動画のままだとレスポンシブに対応できず、このままでは使えません。この映像をベースに、実装に落とし込む必要があります。気合ですね。例えば、ロゴは10個のパーツに分け[^logo-parts]、動画を1コマずつ分解し、パーツごとの拡大率や位置、タイミングを測り、5%刻みの `@keyframes` に写していき、CSS アニメーションとして実現します。[^css-only]
 
