@@ -226,6 +226,23 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 初めて印刷用の CSS を書きましたね。レスポンシブ EXTRA かな。
 
 ### 404ページ
+
+404ページには、おみくじが引ける「雙峰神社」があります。1年生がコンセプトから考え、デザインと実装をしてくれました！
+
+<figure><img src="/images/posts/sohosai-web/sohojinja.webp" alt="雙峰神社。ガラスでできた神社と参道があり、参道の中央に「おみくじを引く」ボタンがある" width="1000" height="920" loading="lazy" /><figcaption>404ページの下にある雙峰神社</figcaption></figure>
+
+おみくじの結果共有周りだけちょっとだけ手伝いました。
+
+おみくじの結果は `/sohojinja/3308` のような結果ごとの URL で共有でき、そのリンクには結果ごとに違う OGP 画像が表示されます。
+
+<figure><img src="/images/posts/sohosai-web/omikuji-ogp.webp" alt="おみくじの結果の OGP 画像4枚。水色の背景に、Wow!吉、そぽ吉、大吉、大凶の運勢と、恋愛・仕事・単位の文言が書かれている" width="1616" height="856" loading="lazy" /><figcaption>結果ごとの OGP 画像</figcaption></figure>
+
+運勢は6種類あり、恋愛・仕事・単位の文言もそれぞれ候補から選ぶので、結果の組み合わせは約9,000通りになります。すべてをビルド時に画像にしておくのは現実的ではないので、OGP 画像は Cloudflare Workers で動的生成しています。
+
+画像は [satori](https://github.com/vercel/satori) で組み立て、[resvg](https://github.com/linebender/resvg) で PNG にしています。フォントは、Google Fonts から画像に描く文字だけにサブセット化したものを取ってくることで容量を抑えています。改行は [BudouX](https://github.com/google/budoux) で文節ごとに区切っています。
+
+公開後に Twitter を見ていると👀、色んな人がおみくじを引いていました。いい話ですね。そぽたんと一緒に幸運を祈っています。
+
 ### レスポンシブ
 <!--
 メモ：
