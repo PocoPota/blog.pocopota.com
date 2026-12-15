@@ -244,12 +244,20 @@ WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこ
 公開後に Twitter を見ていると👀、色んな人がおみくじを引いていました。いい話ですね。そぽたんと一緒に幸運を祈っています。
 
 ### レスポンシブ
-<!--
-メモ：
-- FV は複雑だが、かなり小さい画面まで対応している
-  - 画像：fv-responsive-1.webp, fv-responsive-2.webp
-  - 調整中の画像（ヘッダーの文字が重なっている）：fv-draft-mobile.webp
--->
+
+ファーストビューは、これだけ要素を重ねていながら、かなり小さい画面から極端に横長の画面まで、崩れずに表示できます。
+
+<figure><img src="/images/posts/sohosai-web/fv-responsive-phones.webp" alt="縦長から正方形までの5つの画面で表示したファーストビュー。幅240pxの細い画面でも、ロゴと開催日時が収まっている" width="2518" height="800" loading="lazy" /><figcaption>左から 240×500、280×653、390×844、600×600、820×1180 の画面で表示したところ</figcaption></figure>
+
+<figure><img src="/images/posts/sohosai-web/fv-responsive-wide.webp" alt="横長の3つの画面で表示したファーストビュー。高さ360pxの極端に横長の画面でも、ロゴと開催日時が収まっている" width="2398" height="1156" loading="lazy" /><figcaption>上段は左から 1280×800、2560×1080、下段は 1600×360 の画面で表示したところ</figcaption></figure>
+
+<figure><img src="/images/posts/sohosai-web/fv-responsive-min.webp" alt="ごく小さい画面2つで表示したファーストビュー。縦長の160×320でも、横長の400×200でも、ロゴと開催日時が収まっている" width="1516" height="600" loading="lazy" /><figcaption>縦長の 160×320（左）と、横長の 400×200（右）の画面で表示したところ</figcaption></figure>
+
+ロゴと開催日時を縦に積むか横に並べるかは、画面の幅と縦横の比で決めています。縦に短い画面ではロゴを小さくして開催日時まで最初の画面に収め、横長すぎる画面ではロゴを中央に寄せるなど、画面の形ごとに細かく調整しています。大きさは `clamp()` や `min()` を使って、画面に合わせて連続的に変えています。
+
+ちなみに、ちょうど開発中に、Apple から折りたたみの iPhone Duo が発表されました。ファーストビューは画面幅と縦横比でレイアウトしているので、iPhone Duo にも対応しているハズですね！！
+
+<figure><img src="/images/posts/sohosai-web/iphone-duo-poses.webp" alt="6通りの形にした iPhone Duo。閉じた状態、開いた状態、半分折った状態のそれぞれを縦向きと横向きで持ち、メールアプリの表示が画面の形に合わせて変わっている" width="1920" height="1080" loading="lazy" /><figcaption>iPhone Duo のいろいろな形（画像：<a href="https://developer.apple.com/jp/videos/play/tech-talks/111461/">Prepare your app for iPhone Duo</a> より）</figcaption></figure>
 
 ## おわりに
 - 作業時間
