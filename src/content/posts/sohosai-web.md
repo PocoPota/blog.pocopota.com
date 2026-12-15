@@ -154,10 +154,70 @@ https://blog.pocopota.com/notofit-jp/
 
 なお、揃えることがどこまで読みやすさに良い影響をもたらしているかは、よく分かっていませんね🙃
 
-### FV
+### ファーストビュー
+
+<figure><video src="/images/posts/sohosai-web/fv-motion.mp4" width="1280" height="720" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>完成したファーストビュー</figcaption></figure>
+
+ファーストビューは写真、ノイズ、斜めの線、流れる「Wow!」、白い帯、ロゴ、ガラス、開催日時を何層も重ねて作っています。ロゴはそのまま重ねるのではなく、[`mix-blend-mode`](https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/mix-blend-mode) の `overlay` と `color-burn` で後ろの写真と混ぜ、写真に焼き込んだような見た目にしています。全体のピンクから水色への色味も、グラデーションを `hard-light` で写真に重ねて出しています。
+
+<figure><img src="/images/posts/sohosai-web/fv-draft.webp" alt="調整中のファーストビュー。ロゴ「Wow!」の文字の中に、後ろの建物やテントの写真が透けて見える" width="1600" height="837" loading="lazy" /><figcaption>調整中のファーストビュー。グラデーションがまだ薄く、写真の色が残っている</figcaption></figure>
+
+#### モーション
+
+ある程度デザインが固まった段階で、ﾂﾖﾂﾖ映像制作erの[MRくん](https://x.com/MR_klis25)にモーション案を映像で作ってもらいました。[^mr] ありがとう！！
+
+<figure><video src="/images/posts/sohosai-web/mr_fv.mp4" width="1280" height="720" style="height: auto" autoplay loop muted playsinline controls></video><figcaption>MRくんが作ってくれたモーション</figcaption></figure>
+
+かなり Wow! [^mr-wow] なモーションが出来上がりました。しかし動画のままだとレスポンシブに対応できず、このままは使えません。この映像をベースに、実装に落とし込む必要があります。気合ですね。例えば、ロゴは10個のパーツに分け[^logo-parts]、動画を1コマずつ分解し、パーツごとの拡大率や位置、タイミングを測り、5%刻みの `@keyframes` に写していき、CSS アニメーションとして実現します。[^css-only]
+
+```scss
+// 「W」の動き
+@keyframes logo-w-upper {
+	5% {
+		transform: translate(13%, 90%) scale(0.36, 0.45);
+	}
+
+	10% {
+		transform: translate(10%, 66%) scale(0.6, 0.66);
+	}
+
+	// ...これが 95% まで続く
+}
+```
+
+背景の「Wow!」やガラスも動かしているので、ファーストビューだけで200個近いアニメーションが付いています。
+動画の最初にある白いスパークはパフォーマンスの懸念から諦めました。
+
+#### ブラウザとの格闘
+
+モーションを実装したあとは、ブラウザごとの違いに苦しめられました。
+例えば、Chrome では問題ないのに、同じ CSS でも Firefox や iPhone ではロゴが背景とうまくブレンドされず、真っ黒になってしまいました。
+
+<figure><img src="/images/posts/sohosai-web/logo-black.webp" alt="iPhone で表示したファーストビュー。ロゴの「Wow!」と「2026」が真っ黒になっている" width="922" height="730" loading="lazy" /><figcaption>iPhone で真っ黒になったロゴ</figcaption></figure>
+
+こちらは無事に直せたのですが、一番大変だったのが Firefox のパフォーマンス改善です。FireFox だとファーストビューを開いておくだけでありえないくらい重くなり、最悪の場合 PC がフリーズする状態でした。
+
+Chrome や Safari は動く要素だけを別の層に分けて動かしていて、Firefox は何かが動くたびに、その部分を後ろの写真などを全部まとめて描き直すようです。[^webrender] ファーストビューは全面で「Wow!」が流れているので、ほぼ全体を描き直し続けていたようです。そのため Firefox ではトップページを表示しているだけで、GPU にかなりの負荷がかかっていたようです。[^uso][^debug]
+
+画面外ではアニメーションを止めたり、SVG を PNG や WebP など描画の軽い形式に変えたり、アニメーションを毎秒30コマに間引いたりと色々試しましたが、それでも改善はみられませんでした。
+
+最終的に、Firefox だけ登場アニメーションが終わったら背景を1枚の WebGL の canvas に差し替えるようにすることで対応しました。止まっている写真やロゴは画像に焼き込んでおき、流れ続ける「Wow!」と漂うガラスだけを、WebGL で毎秒30回描き直しています。
+
+WebGL に辿り着くまで約3週間、PR 5本分も Firefox とにらめっこしていました。ファーストビューのコードは最終的に約3,500行になっています。かなり Wow! ですね...
+
+テストでは、タブを自動で大量に開いてみたり、[stress-ng](https://github.com/ColinIanKing/stress-ng) で PC に負荷をかけてみたり。まさか Web 開発で stress-ng を使うなんて、思ってもいませんでしたね。
+
+<figure><video src="/images/posts/sohosai-web/firefox-tabs.mp4" width="960" height="540" style="height: auto" muted playsinline controls preload="metadata"></video><figcaption>タブが自動で大量に開かれていくおもしろ映像（2倍速）</figcaption></figure>
+
 ### 印刷
 ### 404ページ
 ### レスポンシブ
+<!--
+メモ：
+- FV は複雑だが、かなり小さい画面まで対応している
+  - 画像：fv-responsive-1.webp, fv-responsive-2.webp
+  - 調整中の画像（ヘッダーの文字が重なっている）：fv-draft-mobile.webp
+-->
 
 ## おわりに
 - 作業時間
@@ -169,3 +229,17 @@ https://blog.pocopota.com/notofit-jp/
 [^pr]: 余裕があれば修正 PR も出したかった
 
 [^rutter]: [ウェブタイポグラフィ ─美しく効果的でレスポンシブな欧文タイポグラフィの設計](https://wgn-obs.shop-pro.jp/?pid=152092905)
+
+[^logo-parts]: 「W」「o」「w」、「!」の棒と点、「2026」の4文字、「筑波大学 雙峰祭」の10個
+
+[^css-only]: GSAP などのアニメーションライブラリもありますが、動画の動きを写すだけなら CSS で実現できたので使っていません。
+
+[^webrender]: [Firefox の描画エンジン WebRender のソースコード](https://github.com/mozilla-firefox/firefox/blob/main/gfx/wr/webrender/src/picture.rs)のコメントより
+
+[^uso]: あまり詳しくは調べていないので嘘だったらごめんなさい
+
+[^debug]: 動作チェックしてもらった際にPCをフリーズさせちゃた人たち、ごめんなさい（謝罪2）
+
+[^mr-wow]: 映像としても実装を考えたとしても
+
+[^mr]: MRくんにモーションを依頼した時点で、大変な実装になることは目に見えていた...
