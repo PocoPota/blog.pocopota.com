@@ -32,6 +32,11 @@ const { title, date, series } = Astro.props;
 		</h1>
 		{date && <FormattedDate date={date} />}
 	</header>
+	{Astro.slots.has("toc") && (
+		<div class={styles.toc}>
+			<slot name="toc" />
+		</div>
+	)}
 	<div class={styles.body}>
 		<slot />
 	</div>

@@ -1,0 +1,120 @@
+$side-min-width: 1300px;
+
+.inline {
+	border-top: 1px solid var(--color-border);
+	border-bottom: 1px solid var(--color-border);
+
+	@media (min-width: $side-min-width) {
+		display: none;
+	}
+
+	.list {
+		padding-bottom: 1rem;
+	}
+}
+
+.summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.875rem 0.25rem;
+	font-family: var(--font-family-heading);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	cursor: pointer;
+	list-style: none;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	// 開閉を示す山形の印
+	&::after {
+		width: 0.5rem;
+		height: 0.5rem;
+		content: "";
+		border-right: 1.5px solid var(--color-text-light);
+		border-bottom: 1.5px solid var(--color-text-light);
+		transform: translateY(-25%) rotate(45deg);
+		transition: transform 0.2s;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	[open] > &::after {
+		transform: translateY(25%) rotate(-135deg);
+	}
+}
+
+.side {
+	display: none;
+
+	@media (min-width: $side-min-width) {
+		display: block;
+	}
+
+	// 目次を短く保つため、h3 は読んでいる h2 の節の分だけ開く
+	.sublist {
+		display: none;
+	}
+
+	li:has([aria-current]) > .sublist {
+		display: block;
+	}
+}
+
+.label {
+	margin-bottom: 0.75rem;
+	font-size: 0.8125rem;
+	color: var(--color-text-light);
+	letter-spacing: 0.15em;
+}
+
+// 項目の左の線をつなげて1本の縦線にし、いま読んでいる節の項目だけ線と文字を濃くする
+.list,
+.sublist {
+	padding: 0;
+	list-style: none;
+}
+
+.list {
+	font-size: 0.875rem;
+	line-height: 1.6;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+
+	a {
+		display: block;
+		padding: 0.3rem 0 0.3rem 1rem;
+		color: var(--color-text-light);
+		text-decoration: none;
+		border-left: 1px solid var(--color-border);
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--color-primary);
+		}
+
+		&[aria-current] {
+			color: var(--color-text);
+			border-left-color: var(--color-primary);
+		}
+	}
+}
+
+.sublist {
+	font-size: 0.8125rem;
+
+	a {
+		padding-left: 1.75rem;
+	}
+}

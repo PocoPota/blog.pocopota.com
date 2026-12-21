@@ -1,0 +1,45 @@
+---
+import Phrases from "@/components/common/Phrases.astro";
+
+import styles from "./Toc.module.scss";
+
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+// h2 ごとに、その下の h3 をまとめる
+const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] =
+	[];
+for (const heading of headings) {
+	if (heading.depth === 2) {
+		sections.push({ heading, children: [] });
+	} else if (heading.depth === 3) {
+		sections.at(-1)?.children.push(heading);
+	}
+}
+---
+
+<ol class={styles.list}>
+	{sections.map(({ heading, children }) => (
+		<li>
+			<a href={`#${heading.slug}`} data-toc-link={heading.slug}>
+				<Phrases text={heading.text} />
+			</a>
+			{children.length > 0 && (
+				<ol class={styles.sublist}>
+					{children.map((child) => (
+						<li>
+							<a href={`#${child.slug}`} data-toc-link={child.slug}>
+								<Phrases text={child.text} />
+							</a>
+						</li>
+					))}
+				</ol>
+			)}
+		</li>
+	))}
+</ol>

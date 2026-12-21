@@ -1,0 +1,68 @@
+---
+import styles from "./Toc.module.scss";
+import TocList from "./TocList.astro";
+
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+// 狭い画面では本文の前に開閉できる目次を、広い画面では本文の右に固定した目次を出す
+---
+
+<details class={styles.inline}>
+	<summary class={styles.summary}>目次</summary>
+	<nav aria-label="目次">
+		<TocList headings={headings} />
+	</nav>
+</details>
+<nav class={styles.side} aria-labelledby="toc-side-label">
+	<p id="toc-side-label" class={styles.label}>
+		目次
+	</p>
+	<TocList headings={headings} />
+</nav>
+
+<script>
+	// 画面の上端を過ぎた最後の見出しを、いま読んでいる節として目次で示す
+	const links = [
+		...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
+	];
+	const headings = [...new Set(links.map((link) => link.dataset.tocLink))]
+		.map((id) => (id ? document.getElementById(id) : null))
+		.filter((heading) => heading !== null);
+	const offset = 96;
+
+	let currentId: string | undefined;
+	const update = () => {
+		const id = headings.findLast(
+			(heading) => heading.getBoundingClientRect().top <= offset,
+		)?.id;
+		if (id === currentId) return;
+		currentId = id;
+		for (const link of links) {
+			if (link.dataset.tocLink === id) {
+				link.setAttribute("aria-current", "location");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		}
+	};
+
+	let ticking = false;
+	addEventListener(
+		"scroll",
+		() => {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => {
+				ticking = false;
+				update();
+			});
+		},
+		{ passive: true },
+	);
+	update();
+</script>

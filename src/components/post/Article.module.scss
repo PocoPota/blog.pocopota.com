@@ -340,6 +340,39 @@
 	border-top: 1px solid var(--color-border);
 }
 
+.toc {
+	margin-bottom: 2.5rem;
+}
+
+// 本文の右に余白が取れる幅では、目次を右の列に置いて画面に固定する
+@media (min-width: 1300px) {
+	.article {
+		display: grid;
+		grid-template-columns: 1fr var(--content-width) 1fr;
+		column-gap: 2.5rem;
+		max-width: none;
+	}
+
+	.header,
+	.body,
+	.footer {
+		grid-column: 2;
+	}
+
+	.toc {
+		position: sticky;
+		top: 2rem;
+		grid-row: 2 / span 2;
+		grid-column: 3;
+		align-self: start;
+		max-width: 17rem;
+		max-height: calc(100vh - 4rem);
+		margin-bottom: 0;
+		overflow-y: auto;
+		scrollbar-width: none;
+	}
+}
+
 // 旧ブログから移した記事の本文が使っている商品リンクボックスとチェックリストの囲み
 // 旧ブログの見た目を保つため、当時の文字サイズをそのまま使う
 /* stylelint-disable a11y/font-size-is-readable */
