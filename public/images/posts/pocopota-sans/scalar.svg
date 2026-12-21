@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" font-family="Noto Sans CJK JP" font-size="20" fill="#000">
+  <!-- 左：一般の例 -->
+  <text x="270" y="30" text-anchor="middle" font-weight="700">下端 0、頂点 0.5、上端 1 の領域</text>
+  <rect x="120" y="80" width="300" height="200" fill="#e6e6e6"/>
+  <text x="128" y="104" font-size="17">領域</text>
+  <line x1="60" y1="280" x2="480" y2="280" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="70" x2="60" y2="280" stroke="#000" stroke-width="1.5"/>
+  <text x="50" y="86" text-anchor="end" font-size="18">1</text>
+  <text x="50" y="286" text-anchor="end" font-size="18">0</text>
+  <text x="66" y="62" font-size="17">重み</text>
+  <line x1="60" y1="80" x2="480" y2="80" stroke="#000" stroke-width="1" stroke-dasharray="3 4"/>
+  <polyline points="60,280 120,280 270,80 420,280 480,280" fill="none" stroke="#000" stroke-width="3.5"/>
+  <line x1="195" y1="280" x2="195" y2="180" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="345" y1="280" x2="345" y2="180" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="195" cy="180" r="6"/><circle cx="345" cy="180" r="6"/>
+  <text x="182" y="172" text-anchor="end" font-size="17">0.5</text>
+  <text x="358" y="172" font-size="17">0.5</text>
+  <text x="120" y="306" text-anchor="middle" font-size="18">0</text>
+  <text x="195" y="306" text-anchor="middle" font-size="18">0.25</text>
+  <text x="270" y="306" text-anchor="middle" font-size="18">0.5</text>
+  <text x="345" y="306" text-anchor="middle" font-size="18">0.75</text>
+  <text x="420" y="306" text-anchor="middle" font-size="18">1</text>
+  <text x="120" y="334" text-anchor="middle" font-size="17">下端</text>
+  <text x="270" y="334" text-anchor="middle" font-size="17">頂点</text>
+  <text x="420" y="334" text-anchor="middle" font-size="17">上端</text>
+  <text x="270" y="372" text-anchor="middle" font-size="18">正規化座標</text>
+
+  <!-- 右：PocoPota Sans の領域1 -->
+  <text x="810" y="30" text-anchor="middle" font-weight="700">PocoPota Sans の領域1（MELT）</text>
+  <rect x="660" y="80" width="300" height="200" fill="#e6e6e6"/>
+  <text x="668" y="104" font-size="17">領域</text>
+  <line x1="600" y1="280" x2="1000" y2="280" stroke="#000" stroke-width="1.5"/>
+  <line x1="600" y1="70" x2="600" y2="280" stroke="#000" stroke-width="1.5"/>
+  <text x="590" y="86" text-anchor="end" font-size="18">1</text>
+  <text x="590" y="286" text-anchor="end" font-size="18">0</text>
+  <text x="606" y="62" font-size="17">重み</text>
+  <line x1="600" y1="80" x2="1000" y2="80" stroke="#000" stroke-width="1" stroke-dasharray="3 4"/>
+  <polyline points="600,280 660,280 960,80" fill="none" stroke="#000" stroke-width="3.5"/>
+  <line x1="810" y1="280" x2="810" y2="180" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="810" cy="180" r="6"/>
+  <text x="796" y="172" text-anchor="end" font-size="17">0.5</text>
+  <text x="660" y="306" text-anchor="middle" font-size="18">0</text>
+  <text x="810" y="306" text-anchor="middle" font-size="18">0.5</text>
+  <text x="960" y="306" text-anchor="middle" font-size="18">1</text>
+  <text x="660" y="334" text-anchor="middle" font-size="17">下端</text>
+  <text x="810" y="334" text-anchor="middle" font-size="17">MELT 50</text>
+  <text x="960" y="334" text-anchor="middle" font-size="17">頂点・上端</text>
+  <text x="810" y="372" text-anchor="middle" font-size="18">MELT の正規化座標</text>
+</svg>

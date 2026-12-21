@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 385" font-family="Noto Sans CJK JP" font-size="20" fill="#000">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- 見出し -->
+  <text x="20" y="30" font-weight="700">COLR：BaseGlyph レコード</text>
+  <text x="440" y="30" font-weight="700">COLR：Layer レコード</text>
+  <text x="790" y="30" font-weight="700">CPAL：パレット 0</text>
+
+  <!-- BaseGlyph レコード -->
+  <g font-size="18">
+    <rect x="20" y="46" width="380" height="34" fill="#000"/>
+    <text x="30" y="69" fill="#fff">ベースグリフ</text>
+    <text x="250" y="68" fill="#fff" text-anchor="middle" font-size="16">最初のレイヤー</text>
+    <text x="350" y="68" fill="#fff" text-anchor="middle" font-size="16">レイヤー数</text>
+  </g>
+  <g font-family="Source Code Pro" font-size="19">
+    <rect x="20" y="80" width="380" height="34" fill="#fff" stroke="#000"/>
+    <text x="30" y="103">P</text><text x="250" y="103" text-anchor="middle">0</text><text x="350" y="103" text-anchor="middle">2</text>
+    <rect x="20" y="114" width="380" height="34" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>
+    <text x="30" y="137" font-weight="700">P.matcha</text><text x="250" y="137" text-anchor="middle" font-weight="700">2</text><text x="350" y="137" text-anchor="middle" font-weight="700">2</text>
+    <rect x="20" y="148" width="380" height="34" fill="#fff" stroke="#000"/>
+    <text x="30" y="171">P.milk</text><text x="250" y="171" text-anchor="middle">4</text><text x="350" y="171" text-anchor="middle">2</text>
+    <rect x="20" y="182" width="380" height="34" fill="#fff" stroke="#000"/>
+    <text x="30" y="205">P.choco</text><text x="250" y="205" text-anchor="middle">6</text><text x="350" y="205" text-anchor="middle">2</text>
+    <rect x="20" y="216" width="380" height="34" fill="#fff" stroke="#000"/>
+    <text x="30" y="239">O</text><text x="250" y="239" text-anchor="middle">8</text><text x="350" y="239" text-anchor="middle">2</text>
+    <text x="30" y="276">…</text>
+  </g>
+
+  <!-- Layer レコード -->
+  <g font-size="18">
+    <rect x="440" y="46" width="270" height="34" fill="#000"/>
+    <text x="465" y="69" fill="#fff" text-anchor="middle">番号</text>
+    <text x="500" y="69" fill="#fff">グリフ</text>
+    <text x="655" y="69" fill="#fff" text-anchor="middle">色の番号</text>
+  </g>
+  <g font-family="Source Code Pro" font-size="19">
+    <rect x="440" y="80" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="465" y="103" text-anchor="middle">0</text><text x="500" y="103">P.body</text><text x="655" y="103" text-anchor="middle">0</text>
+    <rect x="440" y="114" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="465" y="137" text-anchor="middle">1</text><text x="500" y="137">P.caramel</text><text x="655" y="137" text-anchor="middle">1</text>
+    <rect x="440" y="148" width="270" height="34" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>
+    <text x="465" y="171" text-anchor="middle" font-weight="700">2</text><text x="500" y="171" font-weight="700">P.body</text><text x="655" y="171" text-anchor="middle" font-weight="700">2</text>
+    <rect x="440" y="182" width="270" height="34" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>
+    <text x="465" y="205" text-anchor="middle" font-weight="700">3</text><text x="500" y="205" font-weight="700">P.caramel</text><text x="655" y="205" text-anchor="middle" font-weight="700">3</text>
+    <rect x="440" y="216" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="465" y="239" text-anchor="middle">4</text><text x="500" y="239">P.body</text><text x="655" y="239" text-anchor="middle">4</text>
+    <rect x="440" y="250" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="465" y="273" text-anchor="middle">5</text><text x="500" y="273">P.caramel</text><text x="655" y="273" text-anchor="middle">5</text>
+    <text x="465" y="310" text-anchor="middle">…</text>
+  </g>
+
+  <!-- パレット -->
+  <g font-size="18">
+    <rect x="790" y="46" width="270" height="34" fill="#000"/>
+    <text x="815" y="69" fill="#fff" text-anchor="middle">番号</text>
+    <text x="850" y="69" fill="#fff">色</text>
+  </g>
+  <g font-family="Source Code Pro" font-size="19">
+    <rect x="790" y="80" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="815" y="103" text-anchor="middle">0</text><rect x="850" y="86" width="40" height="22" fill="#f3c969" stroke="#000"/><text x="905" y="103">#F3C969</text>
+    <rect x="790" y="114" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="815" y="137" text-anchor="middle">1</text><rect x="850" y="120" width="40" height="22" fill="#6e3510" stroke="#000"/><text x="905" y="137">#6E3510</text>
+    <rect x="790" y="148" width="270" height="34" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>
+    <text x="815" y="171" text-anchor="middle" font-weight="700">2</text><rect x="850" y="154" width="40" height="22" fill="#8fae4e" stroke="#000"/><text x="905" y="171" font-weight="700">#8FAE4E</text>
+    <rect x="790" y="182" width="270" height="34" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>
+    <text x="815" y="205" text-anchor="middle" font-weight="700">3</text><rect x="850" y="188" width="40" height="22" fill="#43571c" stroke="#000"/><text x="905" y="205" font-weight="700">#43571C</text>
+    <rect x="790" y="216" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="815" y="239" text-anchor="middle">4</text><rect x="850" y="222" width="40" height="22" fill="#f3e7d3" stroke="#000"/><text x="905" y="239">#F3E7D3</text>
+    <rect x="790" y="250" width="270" height="34" fill="#fff" stroke="#000"/>
+    <text x="815" y="273" text-anchor="middle">5</text><rect x="850" y="256" width="40" height="22" fill="#b07a45" stroke="#000"/><text x="905" y="273">#B07A45</text>
+    <text x="815" y="310" text-anchor="middle">…</text>
+  </g>
+
+  <!-- P.matcha の経路 -->
+  <path d="M400,131 L418,131 L418,182 L436,182" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="710" y1="165" x2="786" y2="165" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="710" y1="199" x2="786" y2="199" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- 説明 -->
+  <g font-size="21">
+    <text x="20" y="360">網掛け：抹茶の「P」を描くときに使うレコードと色</text>
+  </g>
+</svg>
