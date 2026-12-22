@@ -1,6 +1,7 @@
 ---
 title: "とろけてプリンになるフォントを作る 〜OpenType フォントで遊ぼう！〜"
 date: 2026-12-21T12:00:00+09:00
+thumbnail: /images/posts/pocopota-sans/ogp.png
 ---
 
 この記事は「jsys･kosen アドカレ 3」の21日目の記事です。
