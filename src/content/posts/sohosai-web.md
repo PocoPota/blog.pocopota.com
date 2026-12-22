@@ -1,6 +1,7 @@
 ---
 title: "筑波大学学園祭 Web サイト制作裏話 2026"
 date: 2026-12-15T21:00:00+09:00
+thumbnail: /images/posts/sohosai-web/ogp.png
 ---
 
 この記事は「jsys･kosen アドカレ 2」の15日目の記事です。
