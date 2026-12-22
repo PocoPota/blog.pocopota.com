@@ -3,7 +3,18 @@ title: "とろけてプリンになるフォントを作る 〜OpenType フォ�
 date: 2026-12-21T12:00:00+09:00
 ---
 
-この記事は、[WORD](https://www.word-ac.net) 61号で公開予定の記事をブログに移植したものです。
+この記事は「jsys･kosen アドカレ 3」の21日目の記事です。
+
+jsys・kosen アドカレは [1](https://adventar.org/calendars/13396)、[2](https://adventar.org/calendars/13400)、3 と3つ立っています。
+個性あふれるメンバーが色々書いていて面白いので、是非読んでください！
+
+<iframe src="https://adventar.org/calendars/13729/embed" width="100%" height="362" frameborder="0" loading="lazy" style="display: block"></iframe>
+
+---
+
+[WORD](https://www.word-ac.net) 61号で公開予定の記事を、ブログに移植したものになります。
+
+最近フォントの話しかしてないですね。どうしたことか^^
 
 ## はじめに
 
