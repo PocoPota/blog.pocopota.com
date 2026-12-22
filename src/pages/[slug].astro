@@ -5,6 +5,7 @@ import Article from "@/components/post/Article.astro";
 import Toc from "@/components/post/Toc.astro";
 import SeriesList from "@/components/series/SeriesList.astro";
 import Layout from "@/layouts/Layout.astro";
+import { tweetUrl } from "@/lib/link-card";
 import { getSeriesInfo } from "@/lib/series";
 
 import type { GetStaticPaths } from "astro";
@@ -40,7 +41,8 @@ const seriesInfo = await getSeriesInfo(entry);
 			crossorigin="anonymous"
 		/>
 	)}
-	{body.includes("twitter-tweet") && (
+	{(body.includes("twitter-tweet") ||
+		body.split("\n").some((line) => tweetUrl.test(line.trim()))) && (
 		<script
 			slot="head"
 			is:inline

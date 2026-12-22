@@ -48,8 +48,28 @@ const span = (className: string, children: ElementContent[]): Element => ({
 	children,
 });
 
-// URL だけの段落を、リンク先の OGP を使ったカードに置き換える。
-// OGP を取得できなかったときは、元のリンクのまま残す
+// X の投稿の URL
+export const tweetUrl =
+	/^https:\/\/(?:www\.)?(?:twitter|x)\.com\/\w+\/status\/\d+\S*$/;
+
+// X の公式の埋め込みコードと同じ形。記事ページで読み込む widgets.js が
+// blockquote を投稿の表示に置き換える。スクリプトが動かない環境では投稿へのリンクが残る
+const tweetEmbed = (href: string): Element => ({
+	type: "element",
+	tagName: "blockquote",
+	properties: { className: ["twitter-tweet"] },
+	children: [
+		{
+			type: "element",
+			tagName: "a",
+			properties: { href },
+			children: [{ type: "text", value: href }],
+		},
+	],
+});
+
+// URL だけの段落を、リンク先の OGP を使ったカードに置き換える。X の投稿の URL は
+// 埋め込みにする。OGP を取得できなかったときは、元のリンクのまま残す
 export const linkCard: HastPluginDefinition = {
 	name: "link-card",
 	element: {
@@ -62,6 +82,11 @@ export const linkCard: HastPluginDefinition = {
 			const [text] = link.children;
 			if (typeof href !== "string" || !/^https?:\/\//.test(href)) return;
 			if (text?.type !== "text" || text.value !== href) return;
+
+			if (tweetUrl.test(href)) {
+				ctx.replaceNode(node, tweetEmbed(href));
+				return;
+			}
 
 			try {
 				const { title, description, image } = await fetchOgp(href);

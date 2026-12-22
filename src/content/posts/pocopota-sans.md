@@ -17,6 +17,10 @@ jsys・kosen アドカレは [1](https://adventar.org/calendars/13396)、[2](htt
 
 最近フォントの話しかしてないですね。どうしたことか^^
 
+このツイートにある PocoPota Sans の技術解説記事です↓↓↓
+
+https://x.com/PocoPota_io/status/2127703775150510533?a=ybPPj4LqRCQ9E4hJOys&s=20
+
 ## はじめに
 
 とろけてプリンになるフォント「PocoPota Sans」を作りました。
