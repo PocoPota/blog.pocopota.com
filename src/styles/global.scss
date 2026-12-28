@@ -24,11 +24,9 @@ body {
 	font-family: var(--font-family-base);
 	font-size: 1.0625rem;
 	font-style: normal;
-	line-height: 1.9;
+	line-height: 1.8;
 	color: var(--color-text);
-	letter-spacing: 0.03em;
 	background-color: var(--color-bg);
-	-webkit-font-smoothing: antialiased;
 }
 
 // 本文が短いページでもフッターを画面の下端に置く
