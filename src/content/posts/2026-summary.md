@@ -91,7 +91,7 @@ https://blog.pocopota.com/notofit-jp
 
 ---
 
-この他に、雙峰祭オンラインシステム（SOS）の要件定義から実装、[企画検索システムTanPoPo](https://52nd.search.sohosai.com)のUI/UXの改善、テロッパーシステムultradonguriの開発の一部、各種準備ページの作成等も担当しました。
+この他に、雙峰祭オンラインシステム（SOS）の要件定義から実装、[企画検索システムTanPoPo](https://52nd.search.sohosai.com)のUI/UXの改善、テロッパーシステム[ultradonguri](https://zenn.dev/pocopota/articles/ultradonguri)の開発の一部、各種準備ページの作成等も担当しました。
 
 SOSの開発は特に大変で、連日深夜開発をしたり、一日中SOSに向き合っていたときもありました。nagiくんの記事が詳しいですが、デカすぎるシステムになってしまいました。
 技術選定では、フロントエンドからバックエンドまで様々な技術をちゃんと選ぶことで、色々知識が付いたと思います。
@@ -107,7 +107,7 @@ SOSの開発は特に大変で、連日深夜開発をしたり、一日中SOS�
 https://x.com/PocoPota_io/status/2052772931797975046?wN=KqZAtllJEN8v0P9p_xA&s=20
 
 友人がカメラを買っていて、自分もカメラがほしいな〜と深夜に調べて、それをツイートしまくっていたら、
-[ゆ🈲みず](https://x.com/yukimizu7189)さんにヨドバシに釣れられ、気づいたらカメラを手にしていました。
+[某カメラ好きの人](https://x.com/yukimizu7189)に見つかり、ヨドバシに釣れられ、気づいたらカメラを手にしていました。
 
 ...🤔
 
@@ -212,6 +212,7 @@ https://www.instagram.com/pocopota
   - 大阪のモリサワ本社にある予約制のショールーム
   - 1〜2時間、社員の方がみっちり解説してくれた
   - ノベルティも沢山貰えすぎている。めっちゃ良かった。もう一回行きたい
+  - ![モリサワのショールームの展示。文字が光る黒いパネルと、書体見本が並ぶ展示ケース](/images/posts/2026-summary/morisawa.jpg)
 - [文ッ字フリマ](https://mojiflea.market/)
   - 明朝体展で天井にぶら下げられていた文字の板売ってあっておもろかった
   - 「フォントに興味あるなんて良いことだ！」みたいなことを言われて1枚マケてもらって6枚買ったかな？
@@ -264,6 +265,8 @@ https://blog.pocopota.com/notofit-jp
 
 https://blog.pocopota.com/pocopota-sans
 
+https://x.com/PocoPota_io/status/2127703775150510533?SJ=pVmaqf1jN64FueJ2zls&s=20
+
 エンジニアにしか作れない変なフォントを今後も作っていきたいですね。
 
 また後ろの章で詳しく話しますが、機械学習での和文フォント認識にも取り組んでいました。
@@ -276,7 +279,7 @@ https://blog.pocopota.com/pocopota-sans
 
 <figure>
 	<img src="/images/posts/2026-summary/font-recognition.png" alt="写真の中の文字からフォントを推定した結果の画面2例" />
-	<figcaption>写真の中から枠で囲んだ1文字を選んで、3942書体の中から似ているフォントを順に出してもらっている画面</figcaption>
+	<figcaption>デモ画面。左の画像に含まれる文字候補が左に出ている</figcaption>
 </figure>
 
 機械学習はマジで何も知らない状態で始めたので、LLMとも大量のお話をしながら、進め方も微妙なところが多そうですが一応形にはなっています。  
