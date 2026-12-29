@@ -1,6 +1,7 @@
 ---
 title: "2026年まとめ"
 date: 2026-12-31T00:00:00+09:00
+thumbnail: /images/posts/2026-summary/ogp.png
 ---
 
 師走ですね。
