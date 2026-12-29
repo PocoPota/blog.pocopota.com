@@ -37,7 +37,7 @@ const { title, date, series } = Astro.props;
 			<slot name="toc" />
 		</div>
 	)}
-	<div class={styles.body}>
+	<div class={styles.body} data-article-body>
 		<slot />
 	</div>
 	{Astro.slots.has("footer") && (
@@ -49,4 +49,5 @@ const { title, date, series } = Astro.props;
 
 <script>
 	import "@/lib/footnote-popover";
+	import "@/lib/image-zoom";
 </script>

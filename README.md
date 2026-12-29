@@ -41,7 +41,7 @@ description: "記事の説明"
 
 ### 画像
 
-画像は `public/images/posts/<slug>/` に置き、`/images/` から始まるパスで参照する。
+画像は `public/images/posts/<slug>/` に置き、`/images/` から始まるパスで参照する。記事ページで画像をクリックすると、拡大して表示される。
 
 ```markdown
 ![画像の説明](/images/posts/<slug>/photo.jpg)

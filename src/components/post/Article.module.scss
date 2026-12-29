@@ -145,6 +145,53 @@
 			border-radius: var(--radius-sm);
 		}
 
+		// 画像の拡大表示。要素は image-zoom.ts が作る
+		.image-zoom {
+			max-width: 100%;
+			padding: 0;
+			cursor: zoom-in;
+			background: none;
+			border: none;
+		}
+
+		.image-zoom-dialog {
+			max-width: none;
+			max-height: none;
+			padding: 0;
+			margin: auto;
+			cursor: zoom-out;
+			background: none;
+			border: none;
+
+			&::backdrop {
+				background-color: rgb(0 0 0 / 80%);
+			}
+
+			button {
+				position: fixed;
+				top: 1rem;
+				right: 1rem;
+				display: grid;
+				place-items: center;
+				width: 2.75rem;
+				height: 2.75rem;
+				padding: 0;
+				font-size: 1.75rem;
+				line-height: 1;
+				color: var(--color-text-inverse);
+				cursor: pointer;
+				background-color: rgb(0 0 0 / 60%);
+				border: none;
+				border-radius: var(--radius-full);
+			}
+
+			img {
+				max-width: calc(100vw - 2rem);
+				max-height: calc(100dvh - 2rem);
+				background-color: var(--color-bg);
+			}
+		}
+
 		figure {
 			text-align: center;
 		}
