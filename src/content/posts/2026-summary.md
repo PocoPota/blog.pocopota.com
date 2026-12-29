@@ -44,6 +44,8 @@ SOSの開発は特に大変で、連日深夜開発をしたり、一日中SOS�
 
 5月にLUMIX S5iiを購入しました。
 
+https://x.com/PocoPota_io/status/2052772931797975046?wN=KqZAtllJEN8v0P9p_xA&s=20
+
 友人がカメラを買っていて、自分もカメラがほしいな〜と深夜に調べて、それをツイートしまくっていたら、
 [ゆ🈲みず](https://x.com/yukimizu7189)さんにヨドバシに釣れられ、気づいたらカメラを手にしていました。
 
@@ -122,12 +124,104 @@ https://www.instagram.com/pocopota
 ## 旅行
 
 ## 仕事
+あんまり細かいことは話せませんが、昨年の12月から救急医療関係の会社でLLM、ASR、TTS、アプリ・システム開発、位置情報関係等色々しばいていました。
+
+11月からは某フォント制作会社でタイプエンジニアとして働いています。まだ入ったばかりですが、楽しそうですね。jsysの労働分は来年からここに充てようと思います。
 
 ## フォント
 
+昨年11月のデザフェスでフォントかるたを衝動買いし、一緒に遊べる人いないな〜としばらく思っていました。2月のそぽたんWebのデザイン作業会に持っていき遊んでいたら、いつの間にかハマっていました。
+
+カメラロールを見ると2月23日の作業会で初めてフォントかるたを出し、3月3日には「[MdN EXTRA Vol. 5 絶対フォント感を身につける。](https://books.mdn.co.jp/books/3218102001/)」という本を手にしていますね。年末にはタイプエンジニアとして働いていて、異様なハマり方の速度...
+
+その後色々なフォントに関するイベントに行ったり、本を買ったり、フォントを作ったりしていました。
+
+### 行ったイベント
+
+- [市ヶ谷の杜 本と活字館「明朝体展」](https://ichigaya-letterpress.jp/gallery/000488.html)
+  - フォントに興味が出た時期に丁度実施されていて激アツだった
+  - 2回も行った。明朝体の奥は深い
+  - 次はゴシック体展を期待しています
+  - ![](/images/posts/2026-summary/michotai-ten.png)
+- [FontFront](https://fontfront2026.peatix.com/)
+  - タイプエンジニアリングに関するイベント
+  - エンジニアとしては数少ないフォントの開発側のイベントで激アツすぎる
+  - これを機にタイプエンジニアリングするぞ！！という気持ちが高まり、今の仕事を得ている
+- [モリサワのショールーム](https://www.morisawa.co.jp/culture/museum/)
+  - 大阪のモリサワ本社にある予約制のショールーム
+  - 1〜2時間、社員の方がみっちり解説してくれた
+  - ノベルティも沢山貰えすぎている。めっちゃ良かった。もう一回行きたい
+- [文ッ字フリマ](https://mojiflea.market/)
+  - 明朝体展で天井にぶら下げられていた文字の板売ってあっておもろかった
+  - 「フォントに興味あるなんて良いことだ！」みたいなことを言われて1枚マケてもらって6枚買ったかな？
+  - 他にも色々な文字関係のものが売ってあり散財
+- [フォントさんぽ](https://blog.adobe.com/jp/publish/2026/04/27/cc-design-event-fontsanpo2026)
+  - フォントかるたの明朝体版買った。難しい
+  - 東洋美術学校のタイポグラフィサークルQPってところと話して興味深かった
+- [印刷博物館](https://www.printing-museum.org/)
+  - 印刷のことがメインだが、もちろん文字の歴史とかも展示してある
+- [TDC2026](https://www.dnpfcp.jp/gallery/ggg/jp/00000854)
+  - 百千鳥が展示してあった
+
+### 買った本
+見つけたら買う、みたいなことをしていましたね。来年は積読消化します。
+
+- [文字のきほん](https://www.graphicsha.co.jp/detail.html?p=43188)
+- [デザイン事典 文字・フォント](https://www.plus-designing.jp/pd_books/pd_tfbook/tfbook.html)
+- [MdN EXTRA Vol. 5 絶対フォント感を身につける。](https://books.mdn.co.jp/books/3218102001/)
+- [ふつうのデザイナーのためのタイポグラフィが上手くなる本](https://www.shoeisha.co.jp/book/detail/9784798179070)
+- [レタースペーシング](https://letter-spacing.mimiguri.co.jp/)
+- [文字は語る](https://www.morisawa.co.jp/culture/publications/)
+- [文字組版入門 第2版](https://www.editor.co.jp/book/%E6%96%87%E5%AD%97%E7%B5%84%E7%89%88%E5%85%A5%E9%96%80-%E7%AC%AC2%E7%89%88/)
+- [文字の組方ルールブック〈ヨコ組編〉](https://www.editor.co.jp/book/%E6%96%87%E5%AD%97%E3%81%AE%E7%B5%84%E6%96%B9%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%96%E3%83%83%E3%82%AF-%E3%80%88%E3%83%A8%E3%82%B3%E7%B5%84%E7%B7%A8%E3%80%89/)
+- [文字の組方ルールブック〈タテ組編〉](https://www.editor.co.jp/book/%E6%96%87%E5%AD%97%E3%81%AE%E7%B5%84%E6%96%B9%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%96%E3%83%83%E3%82%AF-%E3%80%88%E3%82%BF%E3%83%86%E7%B5%84%E7%B7%A8%E3%80%89/)
+- [組版で語る](https://www.morisawa.co.jp/culture/publications/)
+- [明朝体の教室](https://book-design.jp/works/602/)
+- [筑紫書体と藤田重信](https://pie.co.jp/book/i/5658/)
+- [一〇〇年目の書体づくり](https://archives.ichigaya-letterpress.jp/contents/shueitai/kaikoku/)
+- [タイププロジェクト 創立20周年記念本](https://typeproject.com/fonts/goods)
+- [作字作法](https://www.graphicsha.co.jp/detail.html?p=45822)
+- [欧文書体 基礎知識と使い方](https://book-design.jp/works/693/)
+- [となりのヘルベチカ](https://www.filmart.co.jp/books/978-4-8459-1821-8/)
+- [Webフォント実践ガイド](https://gihyo.jp/book/2025/978-4-297-15056-3)
+- [ウェブタイポグラフィ](https://store.bookandsons.com/?pid=152141743)
+- [オンスクリーン タイポグラフィ](https://bnn.co.jp/products/9784802512077)
+- [［改訂新版］プログラマのための文字コード技術入門](https://gihyo.jp/book/2019/978-4-297-10291-3)
+- [Morisawa Fonts書体見本帳2025-2026](https://book.mynavi.jp/ec/products/detail/id=149403)（なぜか3冊）
+- [新書体図鑑2026](https://www.morisawa.co.jp/about/news/19273)
+- [MORISAWA PASSPORT メディア別・書体サンプル帖](https://www.plus-designing.jp/pd/pd44/pd44.html)
+- [TPフォント総合見本帳 2](https://typeproject.com/fonts/goods)
+- [フォントワークス昭和書体 筆文字見本帖](https://fontworks.co.jp/files/uploads/showasyotaifonts.pdf)
+- その他同人誌等
+
+### 作ったもの
+
+雙峰祭公式Webサイト用にNotofit JPを、個人的にPocoPota Sansを作りました。記事にありますので是非。
+
+https://blog.pocopota.com/notofit-jp
+
+https://blog.pocopota.com/pocopota-sans
+
+エンジニアにしか作れない変なフォントを今後も作っていきたいですね。
+
+また後ろの章で詳しく話しますが、機械学習での和文フォント認識にも取り組んでいました。
+
 ## ｼﾞｮｯﾄｸ
 
+情報特別演習です。自分の好きなテーマを決めて、教員を付けて自由にできます。
+
+
+
 ## 授業...？
+
+jsysや個人開発、仕事の片手間に授業にも取り組んでいました。
+
+色彩学、コンピュータグラフィックス基礎、デジタルクリエイティブ（デザイン）が面白かったです。情報デザインi受けたかったな...
+
+情報セキュリティは苦しかったです。コンピュータとプログラミングを得単したので、アセンブリ言語が読めて書けることを名乗っていいのでしょうが？（んなわけ）  
+論理回路演習前半のブレッドボードに沢山ジャンパ線つなげるのはデバッグが大変でした。情報検索概論はぼちぼち面白かったのです。
+
+一応フル単なんじゃないでしょうか...？
 
 ## 交友関係
 
