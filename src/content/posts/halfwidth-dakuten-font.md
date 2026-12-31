@@ -1,6 +1,7 @@
 ---
 title: "Google Fonts で半角カナの「ｸﾞ」だけ別のフォントになる"
 date: 2027-01-01T00:00:00+09:00
+thumbnail: /images/posts/halfwidth-dakuten-font/ogp.png
 description: "Google Fonts の和文フォントで、濁点・半濁点の付いた半角カナだけが別のフォントで表示される原因と対処法を紹介します。"
 ---
 
